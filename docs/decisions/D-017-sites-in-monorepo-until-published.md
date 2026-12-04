@@ -1,8 +1,8 @@
 # D-017: Migrated sites live in `sites/<name>` in this repo until the packages are published
 
-- Status: Proposed (Michael to confirm; alternatives offered: separate repo now, or a folder on his PC)
+- Status: Accepted
 - Date: 2026-12-04
-- Decided by: Claude, pending Michael
+- Decided by: Michael (picked option 1 on 2026-12-04; alternatives were a separate repo now or a folder on his PC)
 
 ## Context
 D-005 says each site gets its own repo, but the `@wf/*` packages are not published yet (`workspace:*` only).
@@ -14,7 +14,7 @@ The notary site (first real site) needs to build and be tested against the frame
 3. A new folder on Michael's PC next to the original project.
 
 ## Decision
-Option 1 (recommended). When packages are published (see overview "next steps"), each `sites/<name>` moves to its
+Option 1. When packages are published (see overview "next steps"), each `sites/<name>` moves to its
 own repo with history (`git subtree split`), replacing `workspace:*` with versions, as D-005 intends.
 
 ## Consequences
