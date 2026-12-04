@@ -1,0 +1,202 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from './Button.astro';
+import T from './T.astro';
+import { getLangFromUrl, useTranslations, localeUrl } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+const getRelativeLocaleUrl = (path: string) => localeUrl(lang, path);
+---
+
+<Layout title={t('nav.services')}>
+  
+  <section class="bg-[#F9F9F8] pt-12 pb-20 sm:pt-16 sm:pb-28">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      
+      <!-- Compact, Left-Aligned Page Header -->
+      <div class="max-w-3xl mb-12 sm:mb-16">
+        <h1 class="text-4xl sm:text-5xl font-serif font-bold tracking-tight text-[#0F172A] mb-4">
+          <T k="srv.title" plain />
+        </h1>
+        <p class="text-lg text-slate-600 font-sans leading-relaxed">
+          <T k="srv.desc" />
+        </p>
+      </div>
+
+      <!-- Detailed Services Grid -->
+      <div class="grid md:grid-cols-2 gap-8">
+        
+        <!-- Category 1 (Property / Real Estate) - 9 items -->
+        <div class="bg-white p-8 sm:p-10 border border-stone-200 shadow-sm rounded-sm hover:shadow-md transition-shadow">
+          <div class="flex items-baseline gap-4 mb-6 pb-5 border-b border-stone-100">
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">
+              <T k="srv.c1.title" plain />
+            </h2>
+          </div>
+          <ul class="space-y-4 text-slate-700 font-sans text-base leading-relaxed">
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i1" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i2" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i3" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i4" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i5" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i6" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i7" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i8" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c1.i9" />
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category 4 (Family & Other Acts) - MOVED TO TOP RIGHT - 9 items -->
+        <div class="bg-white p-8 sm:p-10 border border-stone-200 shadow-sm rounded-sm hover:shadow-md transition-shadow">
+          <div class="flex items-baseline gap-4 mb-6 pb-5 border-b border-stone-100">
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">
+              <T k="srv.c4.title" plain />
+            </h2>
+          </div>
+          <ul class="space-y-4 text-slate-700 font-sans text-base leading-relaxed">
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i1" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i2" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i3" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i4" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i5" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i6" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i7" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i8" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c4.i9" />
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category 3 (Corporate) - BOTTOM LEFT - 4 items -->
+        <div class="bg-white p-8 sm:p-10 border border-stone-200 shadow-sm rounded-sm hover:shadow-md transition-shadow">
+          <div class="flex items-baseline gap-4 mb-6 pb-5 border-b border-stone-100">
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">
+              <T k="srv.c3.title" plain />
+            </h2>
+          </div>
+          <ul class="space-y-4 text-slate-700 font-sans text-base leading-relaxed">
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c3.i1" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c3.i2" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c3.i3" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c3.i4" />
+            </li>
+          </ul>
+        </div>
+
+        <!-- Category 2 (Inheritance) - MOVED TO BOTTOM RIGHT - 6 items -->
+        <div class="bg-white p-8 sm:p-10 border border-stone-200 shadow-sm rounded-sm hover:shadow-md transition-shadow">
+          <div class="flex items-baseline gap-4 mb-6 pb-5 border-b border-stone-100">
+            <h2 class="text-2xl sm:text-3xl font-serif font-bold text-[#0F172A]">
+              <T k="srv.c2.title" plain />
+            </h2>
+          </div>
+          <ul class="space-y-4 text-slate-700 font-sans text-base leading-relaxed">
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c2.i1" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c2.i2" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c2.i3" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c2.i4" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c2.i5" />
+            </li>
+            <li class="flex items-start gap-4">
+              <div class="w-1.5 h-1.5 bg-amber-600 rounded-sm mt-2 shrink-0"></div>
+              <T k="srv.c2.i6" />
+            </li>
+          </ul>
+        </div>
+        
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="bg-[#0F172A] py-16 border-t border-slate-800 -mt-20">
+    <div class="mx-auto max-w-4xl px-4 text-center space-y-8">
+      <h2 class="text-2xl sm:text-3xl font-sans font-bold text-white">
+        <T k="srv.cta" plain />
+      </h2>
+      <Button href={getRelativeLocaleUrl('/contact')} className="border border-white text-[#0F172A] hover:bg-stone-200 font-sans font-medium">
+        <T k="home.hero.btnPrimary" plain />
+      </Button>
+    </div>
+  </section>
+</Layout>

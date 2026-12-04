@@ -1,0 +1,22 @@
+---
+/**
+ * Editable text with its default taken from the site's translation tables.
+ *   <T k="home.hero.desc" />              page text, rich (bold/italic/link)
+ *   <T k="nav.home" global plain />        shared by all pages, plain text
+ *   <T k="home.about.p1" as="p" html={…} /> default given as HTML
+ */
+import Editable from '@wf/astro/Editable.astro';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+interface Props {
+  k: string;
+  as?: string;
+  global?: boolean;
+  plain?: boolean;
+  html?: string;
+  [attr: string]: unknown;
+}
+const { k, html, ...rest } = Astro.props;
+const t = useTranslations(getLangFromUrl(Astro.url));
+---
+<Editable k={k} html={html ?? t(k)} {...rest} />

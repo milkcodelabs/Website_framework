@@ -1,0 +1,313 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from './Button.astro';
+import T from './T.astro';
+import { getLangFromUrl, useTranslations, localeUrl } from '../i18n/utils';
+import { Image } from 'astro:assets';
+
+// 1. Statically import the images used outside the gallery
+import heroImage from '../assets/pictures/office1.jpg';
+import aboutImage from '../assets/pictures/office6.jpg';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+
+// Helper to ensure buttons link to the correct language version
+const getRelativeLocaleUrl = (path: string) => localeUrl(lang, path);
+// Hebrew (right-to-left) mirrors the hero image and gradient, as in the original he/ page.
+const rtl = lang === 'he';
+
+// 2. Dynamically import the gallery images using Vite's import.meta.glob
+const galleryImageFiles = import.meta.glob<{ default: ImageMetadata }>('/src/assets/pictures/office*.{jpg,jpeg,JPG,JPEG}');
+const galleryImageNumbers = [7, 8, 9, 10, 11, 12, 13, 14, 15];
+
+// Resolve all the gallery image promises safely
+const galleryImages = await Promise.all(
+  galleryImageNumbers.map(async (num) => {
+    const expectedPathStart = `/src/assets/pictures/office${num}.`;
+    const actualKey = Object.keys(galleryImageFiles).find(key => key.startsWith(expectedPathStart));
+    
+    if (!actualKey) {
+      console.warn(`Gallery image office${num} not found in src/assets/pictures/`);
+      return null;
+    }
+    
+    const module = await galleryImageFiles[actualKey]();
+    return module.default;
+  })
+).then(images => images.filter((img): img is ImageMetadata => img !== null));
+---
+
+<Layout title={t('nav.home')}>
+  <!-- Hero Section with Fading Overlay -->
+  <section class="relative min-h-[85vh] flex items-center overflow-hidden border-b border-slate-900 -mt-25 pt-13">
+    
+    <!-- Mirrored Background Image -->
+    <div class="absolute inset-0 z-0">
+      <!-- 
+        FIX 1: Added responsive widths and sizes to the Hero Image. 
+        Mobile phones will now download a tiny 640px WebP instead of the 6MB original.
+      -->
+      <Image 
+        src={heroImage} 
+        alt="Notary Office" 
+        class:list={["w-[120%] h-[130%] max-w-none object-cover object-center -translate-y-[18%]", rtl ? "-translate-x-[12%] -scale-x-100" : "translate-x-[12%]"]}
+        widths={[640, 1024, 1920]}
+        sizes="(max-width: 640px) 640px, (max-width: 1024px) 1024px, 1920px"
+        format="webp"
+        fetchpriority="high"
+        loading="eager"
+      />
+    </div>
+    
+    <!-- Navy Blue Gradient Overlay (Solid left, fading to right) -->
+    <div class:list={["absolute inset-0 z-10 from-slate-950 via-slate-900/90 to-transparent", rtl ? "bg-gradient-to-l" : "bg-gradient-to-r"]}></div>
+    
+    <!-- Extra bottom gradient for mobile legibility where the image might stack -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-t from-slate-950 via-transparent to-transparent sm:hidden"></div>
+
+    <!-- Hero Content -->
+    <div class="relative z-20 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 w-full py-20 lg:py-32">
+      <div class="w-full lg:w-3/5 space-y-6">
+        
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold text-white leading-[1.2]">
+          <T k="home.hero.title1" plain /> <br/>
+          <T k="home.hero.title2" plain class="text-amber-500 font-serif" />
+        </h1>
+        
+        <p class="text-lg text-stone-300 max-w-xl leading-relaxed font-sans pt-2">
+          <T k="home.hero.desc" />
+        </p>
+        
+        <div class="flex flex-col sm:flex-row gap-5 pt-8">
+          <Button 
+            href={getRelativeLocaleUrl('/contact')} 
+            className="bg-[#D97706] hover:bg-[#B45309] text-white border border-transparent shadow-md hover:shadow-lg font-sans font-medium tracking-wide"
+          >
+            <T k="home.hero.btnPrimary" plain />
+          </Button>
+          <Button 
+            href={getRelativeLocaleUrl('/services')} 
+            className="bg-transparent border border-white/50 text-white hover:bg-white/10 hover:border-white font-sans font-medium tracking-wide"
+          >
+            <T k="home.hero.btnSecondary" plain />
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About the Firm / Philosophy Section -->
+  <section class="pt-24 pb-12 lg:pt-32 lg:pb-16 bg-[#F9F9F8] border-b border-stone-200 overflow-hidden -mt-22">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+        
+        <!-- Text Content Side -->
+        <div class="order-2 lg:order-1">
+          <span class="inline-block mb-4 text-[#D97706] text-xs font-bold font-sans tracking-[0.15em] uppercase">
+            <T k="home.about.badge" plain />
+          </span>
+          
+          <h2 class="text-3xl sm:text-4xl lg:text-5xl font-serif font-bold text-[#0F172A] mb-6 leading-tight max-w-md">
+            <T k="home.about.title" plain />
+          </h2>
+          
+          <div class="w-12 h-1 bg-amber-600/60 mb-8 rounded-full"></div>
+          
+          <div class="space-y-6 text-lg text-slate-600 font-sans leading-relaxed">
+            <T k="home.about.p1" as="p" html={t('home.about.p1').replace('2011', '<strong>2011</strong>')} />
+            <T k="home.about.p2" as="p" />
+          </div>
+          
+          <div class="mt-10">
+            <!-- Signature / Identity element to add a personal touch -->
+            <T k="brand.name" global plain as="p" class="font-serif text-2xl font-bold text-[#0F172A]" />
+            <p class="font-sans text-sm text-slate-500 mt-1 uppercase tracking-widest"><T k="nav.subtitle" global plain /></p>
+          </div>
+        </div>
+        
+        <!-- Image Side -->
+        <div class="order-1 lg:order-2 relative w-full">
+          <!-- Decorative background offset box -->
+          <div class="absolute inset-0 bg-stone-200 translate-x-4 translate-y-4 lg:translate-x-6 lg:translate-y-6 rounded-sm"></div>
+          
+          <div class="relative w-full aspect-square sm:aspect-[4/3] lg:aspect-[4/5] overflow-hidden rounded-sm shadow-md border border-stone-200 bg-white">
+            <!-- FIX 2: Added responsive sizing to the About image -->
+            <Image 
+              src={aboutImage} 
+              alt="Notary Public Office" 
+              class="w-full h-full object-cover object-center"
+              widths={[400, 800]}
+              sizes="(max-width: 1024px) 400px, 800px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Office Gallery Section - Horizontal Scroll Format -->
+  <section class="pt-12 pb-16 lg:pt-16 lg:pb-20 bg-white border-b border-stone-200 overflow-hidden">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      
+      <!-- Gallery Header -->
+      <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-10">
+        <div class="max-w-2xl">
+          <span class="inline-block mb-3 text-[#D97706] text-xs font-bold font-sans tracking-[0.15em] uppercase">
+            <T k="home.gallery.badge" plain />
+          </span>
+          <h2 class="text-3xl sm:text-4xl font-serif font-bold text-[#0F172A] mb-4">
+            <T k="home.gallery.title" plain />
+          </h2>
+          <p class="text-lg text-slate-600 font-sans">
+            <T k="home.gallery.desc" />
+          </p>
+        </div>
+        
+        <!-- Address & Navigation Controls -->
+        <div class="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-end gap-5 lg:gap-4 lg:shrink-0">
+          
+          <!-- Address -->
+          <div class="flex items-center text-sm font-medium text-slate-500 font-sans gap-2 pb-1">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-amber-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.243-4.243a8 8 0 1111.314 0z" />
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+            <T k="home.gallery.addr" plain />
+          </div>
+
+          <!-- Elegant Manual Scroll Arrows -->
+          <div class="flex items-center gap-3">
+            <button id="gallery-prev" class="group flex items-center justify-center w-10 h-10 rounded-full border border-stone-300 bg-white text-stone-500 hover:text-amber-600 hover:border-amber-600 hover:shadow-md transition-all duration-300 focus:outline-none" aria-label="Previous image">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300 group-hover:-translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button id="gallery-next" class="group flex items-center justify-center w-10 h-10 rounded-full border border-stone-300 bg-white text-stone-500 hover:text-amber-600 hover:border-amber-600 hover:shadow-md transition-all duration-300 focus:outline-none" aria-label="Next image">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform duration-300 group-hover:translate-x-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+          
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Horizontal Scrolling Image Container -->
+    <div class="pl-4 sm:pl-6 lg:pl-8 ml-auto max-w-7xl">
+      <div id="gallery-carousel" class="flex gap-4 sm:gap-6 overflow-x-auto pb-6 snap-x snap-mandatory hide-scrollbar">
+        
+        {galleryImages.map((img) => (
+          <div class="gallery-item snap-start shrink-0 w-[85vw] sm:w-[60vw] md:w-[45vw] lg:w-[600px] aspect-[4/3] rounded-sm overflow-hidden shadow-sm border border-stone-200 bg-stone-100 group">
+            <!-- FIX 3: Replaced hardcoded width={800} with responsive breakpoints for the carousel -->
+            <Image 
+              src={img} 
+              alt={t('home.gallery.imageAlt')} 
+              class="w-full h-full object-cover object-center transition-transform duration-700 ease-in-out group-hover:scale-105"
+              widths={[400, 600, 800]}
+              sizes="(max-width: 640px) 85vw, (max-width: 1024px) 60vw, 600px"
+              format="webp"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ))}
+        
+        <!-- Spacer element so the last image can scroll slightly past the container edge -->
+        <div class="shrink-0 w-4 sm:w-6"></div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* Custom utility to hide the scrollbar while keeping functionality */
+  .hide-scrollbar {
+    -ms-overflow-style: none;  /* IE and Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari and Opera */
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const carousel = document.getElementById('gallery-carousel');
+    const prevBtn = document.getElementById('gallery-prev');
+    const nextBtn = document.getElementById('gallery-next');
+    if (!carousel) return;
+
+    let autoScrollInterval: ReturnType<typeof setInterval>;
+    const scrollDelay = 3500; // Change image every 3.5 seconds
+
+    // Helper to calculate exactly how much to scroll
+    const getScrollAmount = () => {
+      const firstImage = carousel.querySelector('.gallery-item');
+      // Adding roughly 24px for the gap based on tailwind sm:gap-6
+      return firstImage ? firstImage.clientWidth + 24 : 300; 
+    };
+
+    const scrollNext = () => {
+      // Check if we reached the end (allowing a small pixel buffer)
+      if (carousel.scrollLeft + carousel.clientWidth >= carousel.scrollWidth - 20) {
+        carousel.scrollTo({ left: 0, behavior: 'smooth' }); // Loop to start
+      } else {
+        carousel.scrollBy({ left: getScrollAmount(), behavior: 'smooth' });
+      }
+    };
+
+    const scrollPrev = () => {
+      // Check if we are at the beginning
+      if (carousel.scrollLeft <= 20) {
+        // Loop to end
+        carousel.scrollTo({ left: carousel.scrollWidth, behavior: 'smooth' });
+      } else {
+        carousel.scrollBy({ left: -getScrollAmount(), behavior: 'smooth' });
+      }
+    };
+
+    const startScroll = () => {
+      clearInterval(autoScrollInterval); // Clear any existing intervals
+      autoScrollInterval = setInterval(scrollNext, scrollDelay);
+    };
+
+    const stopScroll = () => {
+      clearInterval(autoScrollInterval);
+    };
+
+    // Button event listeners (They trigger the scroll and reset the auto-scroll timer)
+    if (prevBtn) {
+      prevBtn.addEventListener('click', () => {
+        scrollPrev();
+        startScroll(); // Restart timer so it doesn't immediately scroll again
+      });
+    }
+
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => {
+        scrollNext();
+        startScroll(); // Restart timer so it doesn't immediately scroll again
+      });
+    }
+
+    // Start auto-scrolling initially
+    startScroll();
+
+    // Pause on hover or touch so we don't annoy users trying to look at an image
+    carousel.addEventListener('mouseenter', stopScroll);
+    carousel.addEventListener('mouseleave', startScroll);
+    
+    // For mobile swipe/touch events
+    carousel.addEventListener('touchstart', stopScroll, { passive: true });
+    carousel.addEventListener('touchend', startScroll, { passive: true });
+  });
+</script>

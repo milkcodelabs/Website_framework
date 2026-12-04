@@ -1,0 +1,29 @@
+---
+interface Props {
+  href?: string;
+  variant?: 'primary' | 'outline';
+  className?: string;
+  [x: string]: any;
+}
+
+const { href, variant = 'primary', className = '', ...rest } = Astro.props;
+
+const baseStyles = "inline-flex items-center justify-center px-6 py-3 text-[15px] rounded-sm transition-all duration-300 focus:outline-none font-serif tracking-wide";
+
+const variants = {
+  // Dark Navy Solid (For Navbar and primary Hero action)
+  primary: "bg-[#0F172A] text-white hover:bg-[#1E293B] shadow-md",
+  // Transparent with White Border (For secondary Hero action)
+  outline: "bg-transparent text-white border border-stone-300 hover:bg-white/10"
+};
+---
+
+{href ? (
+  <a href={href} class:list={[baseStyles, variants[variant], className]} {...rest}>
+    <slot />
+  </a>
+) : (
+  <button class:list={[baseStyles, variants[variant], className]} {...rest}>
+    <slot />
+  </button>
+)}

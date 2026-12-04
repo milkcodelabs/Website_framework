@@ -1,0 +1,165 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Button from './Button.astro';
+import T from './T.astro';
+import { formMessages } from '../i18n/extra';
+import { getLangFromUrl, useTranslations } from '../i18n/utils';
+
+const lang = getLangFromUrl(Astro.url);
+const t = useTranslations(lang);
+const msgs = formMessages[lang] ?? formMessages.el;
+const mapEmbed = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3027.876793541603!2d22.938837076615555!3d40.6326177424683!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14a839a82cd8d1e9%3A0xc3af00b8480373ab!2sMitropoleos%2020%2C%20Thessaloniki%20546%2024!5e0!3m2!1sen!2sgr!4v1715000000000!5m2!1sen!2sgr';
+const mapLink = 'https://www.google.com/maps/search/?api=1&query=Mitropoleos+20,+Thessaloniki+546+24';
+---
+
+<Layout title={t('nav.contact')}>
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 sm:py-24 -mt-15">
+    <div class="grid lg:grid-cols-2 gap-16">
+      
+      <!-- Contact Info & Map -->
+      <div class="space-y-10">
+        <div>
+          <h1 class="text-4xl font-bold tracking-tight text-slate-900 mb-4"><T k="contact.title" plain /></h1>
+          <T k="contact.desc" as="p" class="text-lg text-slate-600 font-sans" />
+        </div>
+
+        <div class="space-y-6">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-amber-50 text-amber-700 rounded-sm flex items-center justify-center shrink-0 font-sans">📍</div>
+            <div>
+              <h3 class="font-bold font-sans text-slate-900"><T k="contact.address.title" plain /></h3>
+              <T k="contact.address.text" as="p" class="text-slate-600 font-sans" />
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-amber-50 text-amber-700 rounded-sm flex items-center justify-center shrink-0 font-sans">📞</div>
+            <div>
+              <h3 class="font-bold font-sans text-slate-900"><T k="contact.phone.title" plain /></h3>
+              <T k="info.phone" global plain as="p" class="text-slate-600 font-sans" />
+            </div>
+          </div>
+          
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 bg-amber-50 text-amber-700 rounded-sm flex items-center justify-center shrink-0 font-sans">✉️</div>
+            <div>
+              <h3 class="font-bold font-sans text-slate-900"><T k="contact.email.title" plain /></h3>
+              <T k="info.email" global plain as="p" class="text-slate-600 font-sans" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Map: loaded from Google only after a click, so no Google cookies or requests without the visitor's action (D-018) -->
+        <div id="map-box" class="w-full h-64 bg-stone-200 rounded-sm overflow-hidden border border-stone-300 flex flex-col items-center justify-center gap-3 text-center px-6 font-sans" data-src={mapEmbed}>
+          <button id="map-show" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 bg-white border border-stone-300 rounded-sm text-slate-800 hover:border-amber-600 hover:text-amber-700 transition-colors shadow-sm">
+            <span aria-hidden="true">📍</span> <T k="contact.map.show" plain />
+          </button>
+          <T k="contact.map.note" plain as="p" class="text-xs text-stone-500" />
+          <a href={mapLink} target="_blank" rel="noopener" class="text-sm text-amber-700 underline underline-offset-2"><T k="contact.map.open" plain /></a>
+        </div>
+      </div>
+
+      <!-- Contact Form -->
+      <div class="bg-white p-8 sm:p-10 rounded-sm shadow-sm border border-stone-200 h-fit">
+        <h2 class="text-2xl font-bold font-serif text-slate-900 mb-6"><T k="contact.form.title" plain /></h2>
+        
+        <!-- Removed action="" attribute to prevent navigation -->
+        <form id="contactForm" class="space-y-6 font-sans" data-sent={msgs.sent} data-failed={msgs.failed}>
+          
+          <input type="text" name="_gotcha" style="display:none" />
+          
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="space-y-2">
+              <label for="name" class="block text-sm font-medium text-slate-700"><T k="contact.form.name" plain /></label>
+              <input type="text" name="name" id="name" required class="w-full rounded-sm border border-stone-300 px-4 py-3 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 transition-colors" placeholder={t('contact.ph.name')} />
+            </div>
+            
+            <div class="space-y-2">
+              <label for="phone" class="block text-sm font-medium text-slate-700"><T k="contact.form.phone" plain /></label>
+              <input type="tel" name="phone" id="phone" class="w-full rounded-sm border border-stone-300 px-4 py-3 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 transition-colors" placeholder="69..." />
+            </div>
+          </div>
+
+          <div class="space-y-2">
+            <label for="email" class="block text-sm font-medium text-slate-700"><T k="contact.form.email" plain /></label>
+            <input type="email" name="email" id="email" required class="w-full rounded-sm border border-stone-300 px-4 py-3 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 transition-colors" placeholder="email@example.com" />
+          </div>
+
+          <div class="space-y-2">
+            <label for="subject" class="block text-sm font-medium text-slate-700"><T k="contact.form.subject" plain /></label>
+            <input type="text" name="subject" id="subject" class="w-full rounded-sm border border-stone-300 px-4 py-3 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 transition-colors" placeholder={t('contact.ph.subject')} />
+          </div>
+
+          <div class="space-y-2">
+            <label for="message" class="block text-sm font-medium text-slate-700"><T k="contact.form.msg" plain /></label>
+            <textarea name="message" id="message" rows="5" required class="w-full rounded-sm border border-stone-300 px-4 py-3 focus:border-slate-900 focus:outline-none focus:ring-1 focus:ring-slate-900 transition-colors resize-none" placeholder={t('contact.ph.msg')}></textarea>
+          </div>
+
+          <Button type="submit" id="submitBtn" className="w-full bg-slate-900 hover:bg-slate-800 text-white font-sans font-medium">
+            <span id="submitLabel"><T k="contact.form.submit" plain /></span><span id="submitBusy" hidden>{msgs.sending}</span>
+          </Button>
+          
+          <p class="text-xs text-stone-500 text-center mt-4 font-sans">
+            <T k="contact.form.disc" />
+          </p>
+        </form>
+      </div>
+      
+    </div>
+  </div>
+</Layout>
+
+<script>
+  const form = document.getElementById('contactForm') as HTMLFormElement;
+  const btn = document.getElementById('submitBtn') as HTMLButtonElement;
+  const label = document.getElementById('submitLabel') as HTMLElement;
+  const busy = document.getElementById('submitBusy') as HTMLElement;
+
+  // The map loads only when the visitor asks for it
+  const mapBox = document.getElementById('map-box');
+  document.getElementById('map-show')?.addEventListener('click', () => {
+    if (!mapBox) return;
+    const iframe = document.createElement('iframe');
+    iframe.src = mapBox.dataset.src ?? '';
+    iframe.title = 'Google Maps';
+    iframe.width = '100%';
+    iframe.height = '100%';
+    iframe.style.border = '0';
+    iframe.allowFullscreen = true;
+    iframe.referrerPolicy = 'no-referrer-when-downgrade';
+    mapBox.replaceChildren(iframe);
+    mapBox.classList.remove('flex', 'px-6');
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    
+    // Disable button to prevent double submits
+    btn.disabled = true;
+    label.hidden = true;
+    busy.hidden = false;
+
+    const formData = new FormData(form);
+    
+    try {
+      // PASTE YOUR GOOGLE SCRIPT WEB APP URL HERE:
+      const response = await fetch('https://script.google.com/macros/s/AKfycbzQJXFVXcS9uSflUJaLgT_H2YUYn7auNqAFLWO1H11ZeNuLL8UPkvMpnBLAwz90mJKy3A/exec', {
+        method: 'POST',
+        body: formData,
+      });
+
+      if (response.ok) {
+        alert(form.dataset.sent);
+        form.reset();
+      } else {
+        throw new Error('Failed to send');
+      }
+    } catch (error) {
+      alert(form.dataset.failed);
+    } finally {
+      btn.disabled = false;
+      label.hidden = false;
+      busy.hidden = true;
+    }
+  });
+</script>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <style>
+      /* Deep navy background */
+      .bg { fill: #0f172a; }
+      
+      /* Solid outer border */
+      .outer-ring { fill: none; stroke: #C5A059; stroke-width: 16; }
+      
+      /* Dashed inner ring for the 'notary seal' effect */
+      .inner-ring { fill: none; stroke: #C5A059; stroke-width: 6; stroke-dasharray: 12 12; }
+      
+      /* Classic serif typography for a legal look */
+      .letters { 
+        font-family: "Times New Roman", Times, serif;
+        font-size: 220px;
+        fill: #C5A059;
+        text-anchor: middle;
+        dominant-baseline: central;
+        /* Pulls the letters together to overlap the serifs */
+        letter-spacing: -18px; 
+      }
+    </style>
+  </defs>
+  
+  <!-- Base shape -->
+  <circle cx="256" cy="256" r="256" class="bg" />
+  
+  <!-- Rings -->
+  <circle cx="256" cy="256" r="224" class="outer-ring" />
+  <circle cx="256" cy="256" r="196" class="inner-ring" />
+  
+  <!-- Text centered optically (y is slightly nudged for cap-height) -->
+  <text x="252" y="276" class="letters">ΠΑ</text>
+</svg>

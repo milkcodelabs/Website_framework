@@ -1,0 +1,7 @@
+---
+// Same page for every non-Greek language (en, bg, sq, fr, de, he).
+import ServicesPage from '../../components/ServicesPage.astro';
+import { otherLangPaths } from '../../i18n/utils';
+export const getStaticPaths = otherLangPaths;
+---
+<ServicesPage />

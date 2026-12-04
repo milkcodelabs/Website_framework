@@ -1,0 +1,254 @@
+---
+// src/components/Navbar.astro
+import T from './T.astro';
+import { getLangFromUrl, localeUrl, basePathOf } from '../i18n/utils';
+import { languages } from '../i18n/ui';
+
+const lang = getLangFromUrl(Astro.url);
+
+// Extract the base path (e.g., /en/services becomes /services) to build language switcher links
+const basePath = basePathOf(Astro.url, lang);
+
+// Check if we are on the home page (regardless of language) for the transparent scroll effect
+const isHome = basePath === '/';
+
+// Helper to generate correct internal links based on active language
+const getRelativeLocaleUrl = (path: string) => localeUrl(lang, path);
+---
+
+<header 
+  id="main-nav" 
+  class:list={[
+    "sticky top-0 z-50 w-full transition-colors duration-300 border-b",
+    isHome ? "bg-transparent border-transparent" : "bg-[#FDFCFB] border-stone-200"
+  ]}
+  data-ishome={String(isHome)}
+>
+  <div class="mx-auto flex h-22 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+    
+    <!-- Branding -->
+    <a href={getRelativeLocaleUrl('/')} class="flex flex-col group focus:outline-none relative z-50">
+      <span id="nav-title" class:list={[
+        "text-xl font-bold tracking-tight transition-colors duration-300",
+        isHome ? "text-white" : "text-slate-900"
+      ]}>
+        <T k="brand.name" global plain />
+      </span>
+      <span class="text-[10px] tracking-[0.2em] text-amber-500 uppercase font-bold font-sans mt-0.5">
+        <T k="nav.subtitle" global plain />
+      </span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden md:flex items-center space-x-10 rtl:space-x-reverse">
+      <a href={getRelativeLocaleUrl('/')} class:list={[
+        "nav-link text-base font-sans transition-colors",
+        isHome ? "text-white/90 hover:text-white" : "text-slate-700 hover:text-slate-900"
+      ]}><T k="nav.home" global plain /></a>
+      
+      <a href={getRelativeLocaleUrl('/services')} class:list={[
+        "nav-link text-base font-sans transition-colors",
+        isHome ? "text-white/90 hover:text-white" : "text-slate-700 hover:text-slate-900"
+      ]}><T k="nav.services" global plain /></a>
+      
+      <a href={getRelativeLocaleUrl('/contact')} id="nav-btn" class:list={[
+        "inline-flex items-center justify-center px-6 py-2.5 text-l font-sans rounded-sm transition-colors shadow-sm",
+        isHome ? "text-slate-900 bg-white hover:bg-stone-200" : "text-white bg-slate-900 hover:bg-slate-800"
+      ]}>
+        <T k="nav.contact" global plain />
+      </a>
+      
+      <!-- Multi-Language Switcher Dropdown (Desktop) -->
+      <!-- Changed to border-s and ps-6 (start padding/border) for RTL compatibility -->
+      <div id="nav-lang" class:list={[
+        "border-s ps-6 flex items-center relative group py-8 transition-colors",
+        isHome ? "border-white/30" : "border-stone-300"
+      ]}>
+        <button id="lang-toggle" class:list={[
+          "font-sans font-bold text-sm flex items-center gap-1 focus:outline-none transition-colors uppercase",
+          isHome ? "text-white" : "text-slate-900"
+        ]}>
+          {lang} <span class="text-[9px] opacity-70">▼</span>
+        </button>
+        
+        <!-- Hover Dropdown Menu -->
+        <!-- Changed right-0 to end-0 for RTL compatibility -->
+        <div class="absolute top-[70%] end-0 mt-2 w-36 bg-white border border-stone-200 shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 rounded-sm text-start">
+          {Object.entries(languages).map(([code, name]) => (
+            <a 
+              href={localeUrl(code as typeof lang, basePath)} hreflang={code} 
+              class:list={[
+                "block px-5 py-2.5 text-sm font-sans transition-colors",
+                code === lang ? "text-amber-700 font-bold bg-amber-50" : "text-slate-700 hover:bg-stone-100"
+              ]}
+            >
+              {name}
+            </a>
+          ))}
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Toggle Button -->
+    <button 
+      id="mobile-menu-btn" 
+      class:list={[
+        "md:hidden relative z-50 w-10 h-10 flex flex-col items-center justify-center focus:outline-none transition-colors duration-300",
+        isHome ? "text-white" : "text-slate-900"
+      ]}
+      aria-label="Toggle menu"
+    >
+      <span class="hamburger-line w-6 h-[2px] bg-current transform transition-all duration-300 ease-in-out mb-1.5"></span>
+      <span class="hamburger-line w-6 h-[2px] bg-current transform transition-all duration-300 ease-in-out mb-1.5"></span>
+      <span class="hamburger-line w-6 h-[2px] bg-current transform transition-all duration-300 ease-in-out"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu Overlay -->
+  <div 
+    id="mobile-menu" 
+    class="fixed inset-0 z-40 bg-[#FDFCFB] flex flex-col px-6 pt-28 pb-12 opacity-0 invisible transition-all duration-500 ease-in-out md:hidden"
+  >
+    <!-- Staggered sliding container for links -->
+    <div id="mobile-menu-content" class="flex flex-col h-full translate-y-8 transition-transform duration-500 ease-out">
+      
+      <nav class="flex flex-col space-y-6 text-center mt-8">
+        <a href={getRelativeLocaleUrl('/')} class="text-3xl font-serif font-bold text-slate-900 hover:text-amber-600 transition-colors">
+          <T k="nav.home" global plain />
+        </a>
+        <a href={getRelativeLocaleUrl('/services')} class="text-3xl font-serif font-bold text-slate-900 hover:text-amber-600 transition-colors">
+          <T k="nav.services" global plain />
+        </a>
+        <a href={getRelativeLocaleUrl('/contact')} class="text-3xl font-serif font-bold text-slate-900 hover:text-amber-600 transition-colors">
+          <T k="nav.contact" global plain />
+        </a>
+      </nav>
+
+      <div class="mt-auto pt-10 border-t border-stone-200 flex flex-col items-center">
+        <span class="text-xs font-bold font-sans tracking-widest text-slate-400 uppercase mb-4"><T k="nav.language" global plain /></span>
+        <div class="flex flex-wrap justify-center gap-4">
+          {Object.entries(languages).map(([code, name]) => (
+            <a 
+              href={localeUrl(code as typeof lang, basePath)} hreflang={code} 
+              class:list={[
+                "px-4 py-2 text-sm font-sans rounded-sm transition-colors border",
+                code === lang 
+                  ? "bg-amber-50 text-amber-700 border-amber-200 font-bold" 
+                  : "bg-white text-slate-600 border-stone-200 hover:bg-stone-50"
+              ]}
+            >
+              {name}
+            </a>
+          ))}
+        </div>
+      </div>
+      
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('main-nav');
+  const isHome = header?.getAttribute('data-ishome') === 'true';
+
+  // Desktop Elements
+  const title = document.getElementById('nav-title');
+  const links = document.querySelectorAll('.nav-link');
+  const btn = document.getElementById('nav-btn');
+  const langContainer = document.getElementById('nav-lang');
+  const langToggle = document.getElementById('lang-toggle');
+
+  // Mobile Elements
+  const mobileBtn = document.getElementById('mobile-menu-btn');
+  const mobileMenu = document.getElementById('mobile-menu');
+  const mobileContent = document.getElementById('mobile-menu-content');
+  const hamburgerLines = document.querySelectorAll('.hamburger-line');
+  
+  let isMenuOpen = false;
+
+  const setHeaderDark = () => {
+    title?.classList.replace('text-white', 'text-slate-900');
+    mobileBtn?.classList.replace('text-white', 'text-slate-900');
+    
+    links.forEach(link => {
+      link.classList.replace('text-white/90', 'text-slate-700');
+      link.classList.replace('hover:text-white', 'hover:text-slate-900');
+    });
+    btn?.classList.replace('text-slate-900', 'text-white');
+    btn?.classList.replace('bg-white', 'bg-slate-900');
+    btn?.classList.replace('hover:bg-stone-200', 'hover:bg-slate-800');
+    langContainer?.classList.replace('border-white/30', 'border-stone-300');
+    langToggle?.classList.replace('text-white', 'text-slate-900');
+  };
+
+  const setHeaderLight = () => {
+    title?.classList.replace('text-slate-900', 'text-white');
+    mobileBtn?.classList.replace('text-slate-900', 'text-white');
+    
+    links.forEach(link => {
+      link.classList.replace('text-slate-700', 'text-white/90');
+      link.classList.replace('hover:text-slate-900', 'hover:text-white');
+    });
+    btn?.classList.replace('text-white', 'text-slate-900');
+    btn?.classList.replace('bg-slate-900', 'bg-white');
+    btn?.classList.replace('hover:bg-slate-800', 'hover:bg-stone-200');
+    langContainer?.classList.replace('border-stone-300', 'border-white/30');
+    langToggle?.classList.replace('text-slate-900', 'text-white');
+  };
+
+  const handleScroll = () => {
+    if (isMenuOpen) return;
+
+    if (window.scrollY > 100) {
+      header?.classList.replace('bg-transparent', 'bg-[#FDFCFB]');
+      header?.classList.replace('border-transparent', 'border-stone-200');
+      setHeaderDark();
+    } else {
+      header?.classList.replace('bg-[#FDFCFB]', 'bg-transparent');
+      header?.classList.replace('border-stone-200', 'border-transparent');
+      setHeaderLight();
+    }
+  };
+
+  if (isHome) {
+    window.addEventListener('scroll', handleScroll);
+    if (window.scrollY > 100) handleScroll();
+  }
+
+  mobileBtn?.addEventListener('click', () => {
+    isMenuOpen = !isMenuOpen;
+
+    if (isMenuOpen) {
+      mobileMenu?.classList.remove('opacity-0', 'invisible');
+      mobileMenu?.classList.add('opacity-100', 'visible');
+      
+      mobileContent?.classList.remove('translate-y-8');
+      mobileContent?.classList.add('translate-y-0');
+
+      document.body.style.overflow = 'hidden';
+
+      hamburgerLines[0].classList.add('rotate-45', 'translate-y-2');
+      hamburgerLines[1].classList.add('opacity-0');
+      hamburgerLines[2].classList.add('-rotate-45', '-translate-y-2');
+
+      if (isHome) setHeaderDark();
+      
+    } else {
+      mobileMenu?.classList.add('opacity-0', 'invisible');
+      mobileMenu?.classList.remove('opacity-100', 'visible');
+      
+      mobileContent?.classList.add('translate-y-8');
+      mobileContent?.classList.remove('translate-y-0');
+
+      document.body.style.overflow = '';
+
+      hamburgerLines[0].classList.remove('rotate-45', 'translate-y-2');
+      hamburgerLines[1].classList.remove('opacity-0');
+      hamburgerLines[2].classList.remove('-rotate-45', '-translate-y-2');
+
+      if (isHome && window.scrollY <= 100) {
+        setHeaderLight();
+      }
+    }
+  });
+</script>

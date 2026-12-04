@@ -26,3 +26,7 @@ Each entry: what, when verified, source.
 - **`astro preview` survives being killed by its parent** (2026-12-06): it ends up orphaned and keeps the port. `pnpm demo` serves `dist/` with its own small static server instead.
 - **`VAR=1 cmd` in package scripts fails on Windows**; use `cross-env` (2026-12-06).
 - **`e2e` needs `playwright` installed separately** (not a dependency); the cloud sessions have it preinstalled.
+- **Filename case matters on Linux builds, not on Windows** (2026-12-04, notary migration). `import x from './office1.jpg'` for `office1.JPG`, or `Button.astro` for `button.astro`, builds on Michael's PC and fails in CI/Linux. Rename to the exact case when migrating.
+- **Google Fonts via fonts.googleapis.com sends visitor IPs to Google** (2026-12-04). LG München I (3 O 17493/20, 2022) found this needs consent. Self-host fonts (D-018).
+- **Tailwind v4 utilities are in a CSS layer**, so an unlayered `<style is:global> body { font-family … }` beats a `font-serif` class on `<body>` (2026-12-04, notary site: body is Inter, only headings with `font-serif` use the serif stack; the Playfair Display font it loaded was unused).
+- **Editable text inside attributes** (placeholders, `alt`, `<title>`, meta description) cannot be edited in place; keep those in code per locale.
