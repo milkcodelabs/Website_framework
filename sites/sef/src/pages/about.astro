@@ -1,0 +1,204 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="about">
+  <section class="page-hero">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        Το Forum
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Τι είναι το Shaping Education Forum;
+      </Editable>
+      <Editable as="p" class="lead" k="hero.lead">
+        Το Shaping Education Forum είναι μια μαθητική πρωτοβουλία που φιλοδοξεί να φέρει τη μαθητική φωνή στο επίκεντρο του διαλόγου για την εκπαίδευση.
+      </Editable>
+    </div>
+  </section>
+  <nav aria-label="Ενότητες σελίδας" class="subnav">
+    <div class="container">
+      <ul>
+        <li>
+          <a href="#what">
+            <Editable k="subnav.a" plain>
+              Τι είναι
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#philosophy">
+            <Editable k="subnav.a2" plain>
+              Η φιλοσοφία μας
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#vision">
+            <Editable k="subnav.a3" plain>
+              Το όραμά μας
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#charter">
+            <Editable k="subnav.a4" plain>
+              Το Charter
+            </Editable>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <section class="section" id="what">
+    <div class="container split split--top">
+      <div>
+        <Editable class="eyebrow" k="what.eyebrow" plain>
+          Τι είναι
+        </Editable>
+        <Editable as="h2" k="what.h2" plain>
+          Πολλές φωνές. Ένας κοινός χάρτης προτάσεων.
+        </Editable>
+      </div>
+      <div class="prose">
+        <Editable as="p" k="what.p">
+          Μέσα από μια οργανωμένη διαδικασία συμμετοχής, οι μαθητές αποκτούν την ευκαιρία να εκφράσουν τις απόψεις τους, να εξετάσουν διαφορετικές οπτικές και
+          να συνεργαστούν για τη διαμόρφωση προτάσεων που ανταποκρίνονται στις πραγματικές ανάγκες της σχολικής κοινότητας.
+        </Editable>
+        <Editable as="p" k="what.p2">
+          Το Forum αξιοποιεί στοιχεία της <strong>επιχειρηματολογίας, της διαπραγμάτευσης και της συμμετοχικής μάθησης</strong>, δημιουργώντας έναν χώρο όπου η
+          διαφωνία αποτελεί αφετηρία συνεργασίας και κάθε άποψη έχει τη δυνατότητα να συμβάλει σε κάτι μεγαλύτερο.
+        </Editable>
+        <Editable as="p" k="what.p3">
+          Σε συνεργασία με τη{' '}
+          <strong>
+            <a class="nm-link" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+              Novus Mente
+            </a>
+          </strong>{' '}
+          και υπό την αιγίδα του <strong>Δήμου Θεσσαλονίκης</strong>, το Shaping Education Forum επιδιώκει να δημιουργήσει έναν ουσιαστικό δίαυλο επικοινωνίας
+          μεταξύ των μαθητών και της πόλης, μετατρέποντας τον διάλογο σε συγκεκριμένες προτάσεις για την εκπαίδευση.
+        </Editable>
+        <Editable as="p" k="what.p4">
+          Το Forum διοργανώνεται από <strong>εθελοντές</strong> και η συμμετοχή είναι <strong>δωρεάν</strong>.
+        </Editable>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white" id="philosophy">
+    <div class="container">
+      <div class="section-head">
+        <Editable class="eyebrow eyebrow--teal" k="philosophy.eyebrow" plain>
+          Η φιλοσοφία μας
+        </Editable>
+        <Editable as="h2" k="philosophy.h2" plain>
+          Speak. Listen. Shape.
+        </Editable>
+      </div>
+      <div class="pillars">
+        <article class="pillar pillar--speak">
+          <Editable as="div" class="pillar__num" k="philosophy.num">
+            01
+          </Editable>
+          <Editable as="h3" k="philosophy.h3" plain>
+            Speak
+          </Editable>
+          <Editable as="div" class="pillar__gr" k="philosophy.gr">
+            Εκφράσου.
+          </Editable>
+          <Editable as="p" k="philosophy.p">
+            Κάθε μαθητής έχει τη δυνατότητα να πάρει θέση, να εκφράσει τις ιδέες του και να υποστηρίξει τις απόψεις του με επιχειρήματα.
+          </Editable>
+        </article>
+        <article class="pillar pillar--listen">
+          <Editable as="div" class="pillar__num" k="philosophy.num2">
+            02
+          </Editable>
+          <Editable as="h3" k="philosophy.h32" plain>
+            Listen
+          </Editable>
+          <Editable as="div" class="pillar__gr" k="philosophy.gr2">
+            Άκου.
+          </Editable>
+          <Editable as="p" k="philosophy.p2">
+            Ο ουσιαστικός διάλογος ξεκινά όταν είμαστε πρόθυμοι να ακούσουμε. Οι συμμετέχοντες καλούνται να εξετάσουν διαφορετικές οπτικές, να διαφωνήσουν με
+            σεβασμό και να αναζητήσουν κοινά σημεία.
+          </Editable>
+        </article>
+        <article class="pillar pillar--shape">
+          <Editable as="div" class="pillar__num" k="philosophy.num3">
+            03
+          </Editable>
+          <Editable as="h3" k="philosophy.h33" plain>
+            Shape
+          </Editable>
+          <Editable as="div" class="pillar__gr" k="philosophy.gr3">
+            Διαμόρφωσε.
+          </Editable>
+          <Editable as="p" k="philosophy.p3">
+            Μέσα από τη συνεργασία και τη σύνθεση διαφορετικών απόψεων, οι μαθητές διαμορφώνουν συγκεκριμένες προτάσεις που αποτυπώνονται στο τελικό Shaping
+            Education Charter.
+          </Editable>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="vision">
+    <div class="container split">
+      <div>
+        <Editable class="eyebrow eyebrow--sun" k="vision.eyebrow" plain>
+          Το όραμά μας
+        </Editable>
+        <Editable as="h2" k="vision.h2" plain>
+          Το όραμά μας
+        </Editable>
+        <div class="prose">
+          <Editable as="p" k="vision.p">
+            Να δημιουργήσουμε μια εκπαιδευτική κοινότητα στην οποία οι μαθητές δεν περιορίζονται στον ρόλο των αποδεκτών της εκπαίδευσης, αλλά συμμετέχουν
+            ενεργά στη συζήτηση και στη διαμόρφωση του μέλλοντός της.
+          </Editable>
+        </div>
+      </div>
+      <div>
+        <div class="quote-card">
+          <p>
+            <Editable k="vision.p2" plain>
+              Γιατί οι άνθρωποι που βιώνουν καθημερινά το σχολείο έχουν
+            </Editable>{' '}
+            <Editable class="text-sun" k="vision.text-sun" plain>
+              ουσιαστικό λόγο
+            </Editable>{' '}
+            <Editable k="vision.p3" plain>
+              για το πώς μπορεί να εξελιχθεί.
+            </Editable>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--ink" id="charter">
+    <div class="container">
+      <div class="section-head">
+        <Editable class="eyebrow eyebrow--sun" k="charter.eyebrow" plain>
+          Το Charter
+        </Editable>
+        <Editable as="h2" k="charter.h2" plain>
+          Τι είναι το Shaping Education Charter;
+        </Editable>
+        <Editable as="p" class="lead" k="charter.lead">
+          Το Shaping Education Charter είναι το τελικό κείμενο του Forum, στο οποίο συγκεντρώνονται οι προτάσεις που διαμορφώνουν οι μαθητές μέσα από τις
+          θεματικές επιτροπές. Το κείμενο παρουσιάζεται στον Δήμο Θεσσαλονίκης και στα σχολεία.
+        </Editable>
+      </div>
+      <a class="btn btn--sun" href="/committees/">
+        <Editable k="charter.btn" plain>
+          Δες τις επιτροπές
+        </Editable>{' '}
+        <Arrow />
+      </a>
+    </div>
+  </section>
+</Base>

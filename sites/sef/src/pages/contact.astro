@@ -1,0 +1,107 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="contact">
+  <section class="page-hero">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        Επικοινωνία
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Ας ξεκινήσουμε μια συζήτηση.
+      </Editable>
+      <Editable as="p" class="lead" k="hero.lead">
+        Έχεις κάποια ερώτηση σχετικά με το Shaping Education Forum, τη συμμετοχή ή τη συνεργασία με την πρωτοβουλία; Η οργανωτική ομάδα βρίσκεται στη διάθεσή
+        σου.
+      </Editable>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="card-grid card-grid--3">
+        <a class="contact-card" href="mailto:shapingeducationforum@gmail.com">
+          <span class="contact-card__icon">
+            <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect height="14" rx="2" width="18" x="3" y="5"></rect>
+              <path d="m3 7 9 6 9-6"></path>
+            </svg>
+          </span>
+          <span>
+            <Editable class="contact-card__label" k="cards.label" plain>
+              Email
+            </Editable>
+            <br />
+            <span class="contact-card__value">shapingeducationforum@<wbr />gmail.com</span>
+          </span>
+        </a>
+        <a class="contact-card" href="https://www.instagram.com/shapingeducationforum/" rel="noopener" target="_blank">
+          <span class="contact-card__icon">
+            <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+              <circle cx="12" cy="12" r="4"></circle>
+              <circle cx="17.5" cy="6.5" fill="#16252D" r="1"></circle>
+            </svg>
+          </span>
+          <span>
+            <Editable class="contact-card__label" k="cards.label2" plain>
+              Instagram
+            </Editable>
+            <br />
+            <span class="contact-card__value">shapingeducationforum</span>
+          </span>
+        </a>
+        <a class="contact-card" href="tel:+306999522779">
+          <span class="contact-card__icon">
+            <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"></path>
+            </svg>
+          </span>
+          <span>
+            <Editable class="contact-card__label" k="cards.label3" plain>
+              Τηλέφωνο
+            </Editable>
+            <br />
+            <span class="contact-card__value">+30 699 952 2779</span>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white" id="partnerships">
+    <div class="container split">
+      <div>
+        <Editable class="eyebrow eyebrow--teal" k="partnerships.eyebrow" plain>
+          Συνεργασίες
+        </Editable>
+        <Editable as="h2" k="partnerships.h2" plain>
+          Ενδιαφέρεσαι να συνεργαστείς ή να υποστηρίξεις το Shaping Education Forum;
+        </Editable>
+        <Editable as="p" class="lead" k="partnerships.lead">
+          Επικοινώνησε μαζί μας για να συζητήσουμε δυνατότητες συνεργασίας.
+        </Editable>
+        <a class="btn btn--coral" href="mailto:shapingeducationforum@gmail.com">
+          <Editable k="partnerships.btn" plain>
+            Επικοινώνησε μαζί μας
+          </Editable>{' '}
+          <Arrow />
+        </a>
+      </div>
+      <div>
+        <div class="quote-card">
+          <p>
+            <Editable k="partnerships.p" plain>
+              Πολλές φωνές.
+            </Editable>{' '}
+            <Editable class="text-sun" k="partnerships.text-sun" plain>
+              Ένας κοινός χάρτης προτάσεων.
+            </Editable>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,146 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="committees">
+  <section class="page-hero">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        Επιτροπές
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Έξι επιτροπές. Μία κοινή προσπάθεια.
+      </Editable>
+      <Editable as="p" class="lead" k="hero.lead">
+        Το Shaping Education Forum οργανώνεται γύρω από έξι θεματικές επιτροπές, καθεμία αφιερωμένη σε διαφορετικές πτυχές της σύγχρονης σχολικής
+        πραγματικότητας. Μία από τις έξι επιτροπές θα πραγματοποιηθεί online.
+      </Editable>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <Editable as="p" class="lead" k="s2.lead">
+          Μέσα από συζητήσεις, επιχειρηματολογία και συνεργασία, οι συμμετέχοντες εξετάζουν προκλήσεις, ανταλλάσσουν προοπτικές και διαμορφώνουν προτάσεις για
+          την εκπαίδευση που θέλουν.
+        </Editable>
+      </div>
+      <div class="committee-grid">
+        <article class="committee-card" id="c1">
+          <Editable class="committee-card__num" k="s2.num" plain>
+            01
+          </Editable>
+          <Editable as="h3" k="s2.h3" plain>
+            Περιεχόμενο του Σχολείου
+          </Editable>
+          <Editable as="p" class="committee-card__q" k="s2.q">
+            Τι αξίζει να μαθαίνουμε;
+          </Editable>
+          <Editable as="p" class="committee-card__body" k="s2.body">
+            Η εκπαίδευση οφείλει να ανταποκρίνεται στις ανάγκες ενός κόσμου που αλλάζει. Η επιτροπή εξετάζει το περιεχόμενο της σχολικής γνώσης, τις δεξιότητες
+            που χρειάζονται οι μαθητές και τη σύνδεση της μάθησης με την πραγματική ζωή.
+          </Editable>
+        </article>
+        <article class="committee-card" id="c2">
+          <Editable class="committee-card__num" k="s2.num2" plain>
+            02
+          </Editable>
+          <Editable as="h3" k="s2.h32" plain>
+            Διδασκαλία &amp; Αξιολόγηση
+          </Editable>
+          <Editable as="p" class="committee-card__q" k="s2.q2">
+            Πώς μαθαίνουμε καλύτερα;
+          </Editable>
+          <Editable as="p" class="committee-card__body" k="s2.body2">
+            Από τη βιωματική μάθηση και τα projects μέχρι τις εξετάσεις, την τεχνολογία και την τεχνητή νοημοσύνη, η επιτροπή εξετάζει διαφορετικές μεθόδους
+            διδασκαλίας και αξιολόγησης, αναζητώντας τρόπους να κάνουν τη μάθηση ουσιαστικότερη.
+          </Editable>
+        </article>
+        <article class="committee-card" id="c3">
+          <Editable class="committee-card__num" k="s2.num3" plain>
+            03
+          </Editable>
+          <Editable as="h3" k="s2.h33" plain>
+            Σχέσεις Μαθητών–Καθηγητών
+          </Editable>
+          <Editable as="p" class="committee-card__q" k="s2.q3">
+            Πώς χτίζουμε ένα σχολείο εμπιστοσύνης;
+          </Editable>
+          <Editable as="p" class="committee-card__body" k="s2.body3">
+            Η επικοινωνία, ο αμοιβαίος σεβασμός, τα όρια και η συμμετοχή αποτελούν βασικά στοιχεία της σχολικής καθημερινότητας. Η επιτροπή εξετάζει πώς μπορούν
+            να ενισχυθούν οι σχέσεις μεταξύ μαθητών και εκπαιδευτικών.
+          </Editable>
+        </article>
+        <article class="committee-card" id="c4">
+          <Editable class="committee-card__num" k="s2.num4" plain>
+            04
+          </Editable>
+          <Editable as="h3" k="s2.h34" plain>
+            Ψυχική Υγεία
+          </Editable>
+          <Editable as="p" class="committee-card__q" k="s2.q4">
+            Πώς δημιουργούμε ένα σχολείο που στηρίζει;
+          </Editable>
+          <Editable as="p" class="committee-card__body" k="s2.body4">
+            Το άγχος, η πίεση, ο ανταγωνισμός και ο σχολικός εκφοβισμός επηρεάζουν την καθημερινότητα των μαθητών. Η επιτροπή εστιάζει στην υποστήριξη της
+            ψυχικής υγείας και στη δημιουργία ενός ασφαλούς σχολικού περιβάλλοντος.
+          </Editable>
+        </article>
+        <article class="committee-card" id="c5">
+          <Editable class="committee-card__num" k="s2.num5" plain>
+            05
+          </Editable>
+          <Editable as="h3" k="s2.h35" plain>
+            Σχολείο για Όλους
+          </Editable>
+          <Editable as="p" class="committee-card__q" k="s2.q5">
+            Πώς διασφαλίζουμε ίσες ευκαιρίες;
+          </Editable>
+          <Editable as="p" class="committee-card__body" k="s2.body5">
+            Η συμπερίληψη, η προσβασιμότητα και η αναγνώριση διαφορετικών μαθησιακών αναγκών βρίσκονται στο επίκεντρο της επιτροπής. Στόχος είναι ένα σχολείο
+            στο οποίο κάθε μαθητής μπορεί να συμμετέχει, να εξελίσσεται και να αισθάνεται ότι ανήκει.
+          </Editable>
+        </article>
+        <article class="committee-card" id="c6">
+          <Editable class="committee-card__num" k="s2.num6" plain>
+            06
+          </Editable>
+          <Editable as="h3" k="s2.h36" plain>
+            Σχολείο &amp; Κοινωνία
+          </Editable>
+          <Editable as="p" class="committee-card__q" k="s2.q6">
+            Πώς συνδέεται το σχολείο με τον κόσμο;
+          </Editable>
+          <Editable as="p" class="committee-card__body" k="s2.body6">
+            Το σχολείο αποτελεί μέρος μιας ευρύτερης κοινωνίας. Η επιτροπή εξετάζει τον επαγγελματικό προσανατολισμό, τον εθελοντισμό, τη σύνδεση με την πόλη
+            και τις δυνατότητες ουσιαστικής συμμετοχής των νέων στην κοινωνική ζωή.
+          </Editable>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="cta-band">
+        <img alt="" aria-hidden="true" class="cta-band__deco" src="/assets/brand/logo-mark.svg" />
+        <div>
+          <Editable as="h2" k="s3.h2" plain>
+            Η άποψή σου έχει θέση.
+          </Editable>
+          <Editable as="p" k="s3.p">
+            Το Shaping Education Forum σε προσκαλεί να συμμετάσχεις σε μια κοινή προσπάθεια που δίνει χώρο στις μαθητικές φωνές.
+          </Editable>
+        </div>
+        <a class="btn btn--ink" data-register href="/participate/#register">
+          <Editable k="s3.btn" plain>
+            Δήλωσε συμμετοχή
+          </Editable>{' '}
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

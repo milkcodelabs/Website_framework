@@ -26,7 +26,8 @@ interface Props {
 const { k, as: Tag = 'span', global = false, plain = false, page, html: defaultHtml, ...attrs } = Astro.props;
 const locale = currentLocale(Astro.currentLocale);
 const pageId = global ? GLOBAL_PAGE : (page ?? currentPageId(Astro.url.pathname));
-const fallback = defaultHtml ?? (Astro.slots.has('default') ? await Astro.slots.render('default') : '');
+// Source whitespace (including line breaks from code formatting) collapses like in HTML; use <br> for a line break.
+const fallback = (defaultHtml ?? (Astro.slots.has('default') ? await Astro.slots.render('default') : '')).replace(/\s+/g, ' ');
 const html = await bakedText(locale, pageId, k, fallback.trim(), plain);
 ---
 <Tag {...attrs} data-edit={k} data-edit-page={global ? GLOBAL_PAGE : page} data-plain={plain ? '' : undefined} set:html={html} />

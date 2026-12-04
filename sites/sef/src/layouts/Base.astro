@@ -1,0 +1,206 @@
+---
+import '@fontsource/commissioner/600.css';
+import '@fontsource/commissioner/700.css';
+import '@fontsource/commissioner/800.css';
+import '@fontsource/manrope/400.css';
+import '@fontsource/manrope/500.css';
+import '@fontsource/manrope/700.css';
+import '../styles/styles.css';
+import WfHead from '@wf/astro/WfHead.astro';
+import Editable from '@wf/astro/Editable.astro';
+import { NAV, PAGES, type PageId } from '../site';
+
+interface Props {
+  page: PageId;
+}
+const { page } = Astro.props;
+const [title, description] = PAGES[page];
+const notFound = page === '404';
+const current = Astro.url.pathname;
+---
+
+<!doctype html>
+<html lang="el">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {notFound && <meta name="robots" content="noindex" />}
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#16252D" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <link rel="icon" href="/assets/brand/logo-mark.svg" type="image/svg+xml" />
+    <WfHead notFound={notFound} page={notFound ? '404' : undefined} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">
+      Μετάβαση στο περιεχόμενο
+    </a>
+    <header class="site-header">
+      <div class="container">
+        <a class="brand" href="/" aria-label="Shaping Education Forum, αρχική σελίδα">
+          <img src="/assets/brand/logo-mark.svg" alt="" width="46" height="34" />
+          <span class="brand__name">
+            Shaping
+            <br />
+            Education Forum
+          </span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Άνοιγμα μενού">
+          <span></span>
+        </button>
+        <nav class="nav" id="site-nav" aria-label="Κύρια πλοήγηση">
+          <ul class="nav__list">
+            {NAV.map((n) => (
+              <li>
+                <a class="nav__link" href={n.href} aria-current={n.href === current ? 'page' : undefined}>
+                  <Editable k={n.key} global plain>
+                    {n.label}
+                  </Editable>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <div class="nav__cta">
+            <a class="btn btn--coral btn--sm" href="/participate/#register" data-register>
+              <Editable k="nav.register" global plain>
+                Δήλωσε συμμετοχή
+              </Editable>
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a class="brand" href="/">
+              <img src="/assets/brand/logo-mark.svg" alt="" width="54" height="40" />
+              <span class="brand__name">
+                Shaping
+                <br />
+                Education Forum
+              </span>
+            </a>
+            <Editable k="footer.tagline" global plain as="p" class="footer-tagline">
+              Πολλές φωνές. Ένας κοινός χάρτης προτάσεων.
+            </Editable>
+            <Editable k="footer.when" global plain as="p">
+              06–07 Φεβρουαρίου 2027 · Θεσσαλονίκη
+            </Editable>
+            <Editable k="footer.volunteers" global plain as="p">
+              Διοργανώνεται από εθελοντές
+              <br />
+              Δωρεάν συμμετοχή
+            </Editable>
+          </div>
+          <div>
+            <Editable k="footer.forum.title" global plain as="h4">
+              Το Forum
+            </Editable>
+            <ul>
+              <li>
+                <a href="/about/">
+                  <Editable k="footer.forum.about" global plain>
+                    Τι είναι
+                  </Editable>
+                </a>
+              </li>
+              <li>
+                <a href="/committees/">
+                  <Editable k="footer.forum.committees" global plain>
+                    Επιτροπές
+                  </Editable>
+                </a>
+              </li>
+              <li>
+                <a href="/team/">
+                  <Editable k="footer.forum.team" global plain>
+                    Ομάδα
+                  </Editable>
+                </a>
+              </li>
+              <li>
+                <a href="/faq/">
+                  <Editable k="footer.forum.faq" global plain>
+                    Συχνές ερωτήσεις
+                  </Editable>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <Editable k="footer.join.title" global plain as="h4">
+              Συμμετοχή
+            </Editable>
+            <ul>
+              <li>
+                <a href="/participate/">
+                  <Editable k="footer.join.participate" global plain>
+                    Γίνε μέρος του
+                  </Editable>
+                </a>
+              </li>
+              <li>
+                <a href="/participate/#timeline">
+                  <Editable k="footer.join.timeline" global plain>
+                    Χρονοδιάγραμμα
+                  </Editable>
+                </a>
+              </li>
+              <li>
+                <a href="/participate/#register" data-register>
+                  <Editable k="footer.join.register" global plain>
+                    Δήλωσε συμμετοχή
+                  </Editable>
+                </a>
+              </li>
+            </ul>
+          </div>
+          <div>
+            <Editable k="footer.contact.title" global plain as="h4">
+              Επικοινωνία
+            </Editable>
+            <ul>
+              <li>
+                <a href="mailto:shapingeducationforum@gmail.com">shapingeducationforum@gmail.com</a>
+              </li>
+              <li>
+                <a href="tel:+306999522779">+30 699 952 2779</a>
+              </li>
+              <li>
+                <a href="https://www.instagram.com/shapingeducationforum/" target="_blank" rel="noopener">
+                  Instagram
+                </a>
+              </li>
+              <li>
+                <a href="/contact/#partnerships">
+                  <Editable k="footer.contact.partnerships" global plain>
+                    Συνεργασίες
+                  </Editable>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>
+            © <span data-year>{new Date().getFullYear()}</span> Shaping Education Forum.{' '}
+          </span>
+          <Editable k="footer.partners" global>
+            Σε συνεργασία με τη <a href="https://www.novusmente.gr">Novus Mente</a>, υπό την αιγίδα του Δήμου Θεσσαλονίκης
+          </Editable>
+        </div>
+      </div>
+    </footer>
+    <script>
+      import '../scripts/main.js';
+    </script>
+  </body>
+</html>
