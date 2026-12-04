@@ -1,7 +1,6 @@
 # Architecture proposal (v1, 2026-12-04)
 
-Status: **Proposed, waiting for Michael's choices.** Each open choice is listed in
-[Decisions to make](#decisions-to-make) and mirrored as `Proposed` in the [decision log](../decisions/README.md).
+Status: **Accepted 2026-12-04** (all decisions D-002..D-012 taken; see the decision log). Kept as the record of the original proposal; the living design is in `overview.md`.
 
 ## TL;DR
 

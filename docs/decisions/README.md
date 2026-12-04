@@ -10,15 +10,16 @@ Never rewrite an accepted record; supersede it with a new one.
 |----|-------|--------|------|
 | [D-001](D-001-record-decisions-in-repo.md) | Record all decisions and context in this repo | Accepted | 2026-12-04 |
 | [D-002](D-002-firebase-plan-spark.md) | Firebase plan: Spark only, Blaze features optional | Accepted | 2026-12-04 |
-| D-003 | Site framework: Astro vs SvelteKit vs Next.js | Proposed | 2026-12-04 |
-| D-004 | Publish model for text edits | Proposed | 2026-12-04 |
-| D-005 | Where site code lives (separate repos vs monorepo) | Proposed | 2026-12-04 |
-| D-006 | One Firebase project per site vs shared | Proposed | 2026-12-04 |
+| [D-003](D-003-astro-typescript.md) | Sites built with Astro + TypeScript | Accepted | 2026-12-04 |
+| [D-004](D-004-live-overlay-plus-rebuild.md) | Edits via live overlay; rebuild bakes text in (trigger deferred) | Accepted | 2026-12-04 |
+| [D-005](D-005-separate-site-repos.md) | Framework monorepo; each site its own repo | Accepted | 2026-12-04 |
+| [D-006](D-006-one-firebase-project-per-site.md) | One Firebase project per site | Accepted | 2026-12-04 |
 | [D-007](D-007-clients-edit-their-own-sites.md) | Clients edit their own sites; invite-only editors | Accepted | 2026-12-04 |
-| D-008 | Editable text format | Proposed | 2026-12-04 |
+| [D-008](D-008-text-format.md) | Text format: plain + bold/italic/link | Accepted | 2026-12-04 |
 | [D-009](D-009-multi-language-per-site.md) | Multi-language built in, enabled per site | Accepted | 2026-12-04 |
 | [D-010](D-010-eu-data-region.md) | Data in the EU (Firestore eur3 default) | Accepted | 2026-12-04 |
-| D-011 | Overview panel scope | Proposed | 2026-12-04 |
+| [D-011](D-011-overview-panel-scope.md) | Overview panel scope (all extras except rebuild trigger) | Accepted | 2026-12-04 |
+| [D-012](D-012-sign-in-email-password.md) | Editor sign-in: email + password, invite-only | Accepted | 2026-12-04 |
 
-Options and recommendations for the proposed items are in
+Options considered are in
 [architecture/proposal.md](../architecture/proposal.md#decisions-to-make).
