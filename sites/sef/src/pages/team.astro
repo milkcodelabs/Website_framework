@@ -1,0 +1,147 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="team">
+  <section class="page-hero">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        Ομάδα
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Οι άνθρωποι πίσω από το Forum.
+      </Editable>
+      <Editable as="p" class="lead" k="hero.lead">
+        Το Shaping Education Forum αποτελεί αποτέλεσμα συνεργασίας ανθρώπων που μοιράζονται ένα κοινό όραμα: να δημιουργήσουν περισσότερες ευκαιρίες για
+        ουσιαστική μαθητική συμμετοχή. Το Forum διοργανώνεται από εθελοντές.
+      </Editable>
+    </div>
+  </section>
+  <nav aria-label="Ενότητες σελίδας" class="subnav">
+    <div class="container">
+      <ul>
+        <li>
+          <a href="#organizers">
+            <Editable k="subnav.a" plain>
+              Οργάνωση
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#partners">
+            <Editable k="subnav.a2" plain>
+              Συνεργασία &amp; αιγίδα
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#volunteers">
+            <Editable k="subnav.a3" plain>
+              Οργανωτική &amp; Εθελοντική Ομάδα
+            </Editable>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <section class="section" id="organizers">
+    <div class="container">
+      <div class="section-head">
+        <Editable class="eyebrow" k="organizers.eyebrow" plain>
+          Οργάνωση
+        </Editable>
+      </div>
+      <div class="card-grid card-grid--3">
+        <article class="person">
+          <div class="person__photo">
+            <img alt="Βασιλική Χαλκίδου" height="900" loading="lazy" src="/assets/images/team/vasiliki-chalkidou.webp" width="720" />
+          </div>
+          <Editable as="div" class="person__role" k="organizers.role">
+            Ιδρύτρια &amp; Οραματίστρια
+          </Editable>
+          <Editable as="h3" k="organizers.h3" plain>
+            Βασιλική Χαλκίδου
+          </Editable>
+          <Editable as="p" k="organizers.p">
+            Η Χαλκίδου Βασιλική είναι απόφοιτος του Παιδαγωγικού Τμήματος Δημοτικής Εκπαίδευσης του Αριστοτελείου Πανεπιστημίου. Είναι η δημιουργός της{' '}
+            <a class="nm-link" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+              Novus Mente
+            </a>{' '}
+            και όραμά της είναι να συμβάλλει στην αναδιαμόρφωση της εκπαίδευσης, ώστε να είναι πιο ωφέλιμη για τα παιδιά σε κάθε επίπεδο.
+          </Editable>
+        </article>
+        <article class="person">
+          <div class="person__photo">
+            <img alt="Ελένη Θεοφανίδου" height="900" loading="lazy" src="/assets/images/team/eleni-theofanidou.webp" width="720" />
+          </div>
+          <Editable as="div" class="person__role" k="organizers.role2">
+            Γενική Γραμματέας
+          </Editable>
+          <Editable as="h3" k="organizers.h32" plain>
+            Ελένη Θεοφανίδου
+          </Editable>
+          <Editable as="p" k="organizers.p2">
+            Η Ελένη Θεοφανίδου είναι μαθήτρια IB1, επιλεγμένη εκπρόσωπος του European Youth Parliament (EYP) και ιδρύτρια του The Orbis. Έχει συμμετάσχει και
+            διακριθεί σε συνέδρια Model United Nations στην Ελλάδα και το εξωτερικό. Ως Γενική Γραμματέας του Shaping Education Forum, επιδιώκει να δώσει στους
+            νέους τη δυνατότητα να εκφράζουν τις ιδέες τους και να συμμετέχουν ενεργά στη διαμόρφωση του μέλλοντος της εκπαίδευσης.
+          </Editable>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white" id="partners">
+    <div class="container">
+      <div class="card-grid">
+        <article class="card card--partner">
+          <Editable class="card__label" k="partners.label" plain>
+            Σε συνεργασία με
+          </Editable>
+          <a class="partner-logo" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+            <img alt="Novus Mente" height="48" src="/assets/partners/novus-mente.svg" width="282" />
+          </a>
+          <Editable as="p" k="partners.p">
+            H{' '}
+            <a class="nm-link" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+              Novus Mente
+            </a>{' '}
+            αποτελεί τον εκπαιδευτικό φορέα σχεδιασμού και υλοποίησης του Forum, συμβάλλοντας στη μεθοδολογία, στην εκπαιδευτική προετοιμασία και στον
+            συντονισμό της διαδικασίας.
+          </Editable>
+        </article>
+        <article class="card card--partner">
+          <Editable class="card__label" k="partners.label2" plain>
+            Υπό την αιγίδα
+          </Editable>
+          <a class="partner-logo" href="https://thessaloniki.gr" rel="noopener" target="_blank">
+            <img alt="Δήμος Θεσσαλονίκης" height="72" src="/assets/partners/dimos-thessalonikis.png" width="217" />
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="volunteers">
+    <div class="container">
+      <div class="cta-band">
+        <img alt="" aria-hidden="true" class="cta-band__deco" src="/assets/brand/logo-mark.svg" />
+        <div>
+          <Editable as="h2" k="volunteers.h2" plain>
+            Οργανωτική &amp; Εθελοντική Ομάδα
+          </Editable>
+          <Editable as="p" k="volunteers.p">
+            Η οργανωτική ομάδα και οι εθελοντές συμβάλλουν στην προετοιμασία, την επικοινωνία, την υποστήριξη των συμμετεχόντων και την ομαλή διεξαγωγή του
+            Forum.
+          </Editable>
+        </div>
+        <a class="btn btn--ink" href="/contact/">
+          <Editable k="volunteers.btn" plain>
+            Επικοινωνία
+          </Editable>{' '}
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

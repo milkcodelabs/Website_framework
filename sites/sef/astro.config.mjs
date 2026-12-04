@@ -1,0 +1,12 @@
+import { defineConfig } from 'astro/config';
+import wf, { i18nFor } from '@wf/astro';
+import site from './site.config.ts';
+
+export default defineConfig({
+  site: site.url,
+  output: 'static',
+  trailingSlash: 'always',
+  build: { format: 'directory' },
+  i18n: i18nFor(site),
+  integrations: [wf(site)],
+});

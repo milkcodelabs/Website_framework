@@ -14,7 +14,8 @@ Last updated: 2026-12-04. Requirements: [requirements.md](../context/requirement
 | `packages/astro` (`@wf/astro`) | Astro integration, `<Editable>`, `<WfHead>`, injected `/admin` route, build-time text baking | build |
 | `apps/overview-panel` (`@wf/overview-panel`) | `wf-panel` CLI: daily collect, local UI, notifications, editor management | Michael's PC |
 | `templates/starter-site` | Copy this to start a new site (D-005) | — |
-| `e2e` | Browser end-to-end test against the emulators | CI / dev |
+| `sites/sef` | Shaping Education Forum, migrated from static HTML (D-017, D-019) | Firebase Hosting |
+| `e2e` | Browser end-to-end test against the emulators (`test`: starter, `test:sef`: SEF smoke test) | CI / dev |
 
 ## Data model (Firestore, one project per site)
 

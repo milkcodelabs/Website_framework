@@ -24,6 +24,7 @@ Never rewrite an accepted record; supersede it with a new one.
 | [D-014](D-014-analytics-storage-and-rollups.md) | Analytics: raw events + daily rollups by the panel | Accepted | 2026-12-04 |
 | [D-015](D-015-panel-node-sqlite.md) | Panel: Node CLI + local page + node:sqlite | Accepted | 2026-12-04 |
 | [D-016](D-016-testing-strategy.md) | Testing: Vitest, emulator rules tests, Playwright e2e | Accepted | 2026-12-04 |
+| [D-019](D-019-site-migration-rules.md) | How existing sites are migrated (read-only source, editable scope, redirects) | Proposed | 2026-12-04 |
 
 Options considered are in
 [architecture/proposal.md](../architecture/proposal.md#decisions-to-make).

@@ -1,0 +1,30 @@
+{
+  "name": "sef-website",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Shaping Education Forum website, migrated onto the website framework.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:emulator": "WF_EMULATOR=1 astro dev",
+    "emulators": "firebase emulators:start --only firestore,auth --project demo-sef",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && firebase deploy --only hosting,firestore",
+    "format": "prettier --plugin prettier-plugin-astro --print-width 160 --single-quote --html-whitespace-sensitivity strict --write \"src/**/*.astro\""
+  },
+  "dependencies": {
+    "@fontsource/commissioner": "^5.3.0",
+    "@fontsource/manrope": "^5.3.0",
+    "@wf/astro": "workspace:*",
+    "@wf/core": "workspace:*",
+    "@wf/firebase": "workspace:*",
+    "astro": "^7.4.14",
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.38.1",
+    "prettier": "^3.10.2",
+    "prettier-plugin-astro": "^1.1.2"
+  }
+}
