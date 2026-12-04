@@ -154,7 +154,7 @@ end-to-end tests against the **Firebase Emulator Suite** (no real project needed
 
 Recommendations in bold. These are mirrored in the decision log as `Proposed`.
 
-1. **D-002 Firebase plan**: **Spark only, design Blaze features as optional add-ons** vs Blaze from day one.
+1. ~~D-002 Firebase plan~~: **Accepted 2026-12-04: Spark only, Blaze features optional.**
 2. **D-003 Site framework**: **Astro + TypeScript** vs SvelteKit vs Next.js.
 3. **D-004 Publish model for edits**: **live overlay + scheduled/on-demand rebuild that bakes text in** vs overlay only vs rebuild only.
 4. **D-005 Where sites live**: **framework monorepo publishes packages; each site is its own repo created from the starter template** vs all sites inside this monorepo under `sites/`.

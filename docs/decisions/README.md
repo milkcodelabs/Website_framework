@@ -9,7 +9,7 @@ Never rewrite an accepted record; supersede it with a new one.
 | ID | Title | Status | Date |
 |----|-------|--------|------|
 | [D-001](D-001-record-decisions-in-repo.md) | Record all decisions and context in this repo | Accepted | 2026-12-04 |
-| D-002 | Firebase plan: Spark only vs Blaze | Proposed | 2026-12-04 |
+| [D-002](D-002-firebase-plan-spark.md) | Firebase plan: Spark only, Blaze features optional | Accepted | 2026-12-04 |
 | D-003 | Site framework: Astro vs SvelteKit vs Next.js | Proposed | 2026-12-04 |
 | D-004 | Publish model for text edits | Proposed | 2026-12-04 |
 | D-005 | Where site code lives (separate repos vs monorepo) | Proposed | 2026-12-04 |
