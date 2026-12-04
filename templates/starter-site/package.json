@@ -1,0 +1,23 @@
+{
+  "name": "starter-site",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "dev:emulator": "WF_EMULATOR=1 astro dev",
+    "emulators": "firebase emulators:start --only firestore,auth --project demo-starter",
+    "build": "astro build",
+    "preview": "astro preview",
+    "deploy": "astro build && firebase deploy --only hosting,firestore"
+  },
+  "dependencies": {
+    "@wf/astro": "workspace:*",
+    "@wf/core": "workspace:*",
+    "astro": "^7.4.14",
+    "firebase": "^13.4.0"
+  },
+  "devDependencies": {
+    "firebase-tools": "^15.38.1"
+  }
+}

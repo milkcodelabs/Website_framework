@@ -2,6 +2,7 @@ packages:
   - packages/*
   - apps/*
   - templates/*
+  - e2e
 onlyBuiltDependencies:
   - esbuild
   - sharp

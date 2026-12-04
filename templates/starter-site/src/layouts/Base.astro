@@ -1,0 +1,37 @@
+---
+import WfHead from '@wf/astro/WfHead.astro';
+import Editable from '@wf/astro/Editable.astro';
+import { t, href } from '../i18n/defaults';
+
+interface Props { title: string; notFound?: boolean }
+const { title, notFound = false } = Astro.props;
+const locale = Astro.currentLocale ?? 'el';
+const d = t(locale);
+const other = locale === 'el' ? 'en' : 'el';
+const path = Astro.url.pathname.replace(/^\/en(\/|$)/, '/');
+---
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <WfHead notFound={notFound} />
+  </head>
+  <body>
+    <header>
+      <nav>
+        <a href={href(locale, '/')}><Editable k="nav.home" global plain>{d.nav.home}</Editable></a>
+        <a href={href(locale, '/about/')}><Editable k="nav.about" global plain>{d.nav.about}</Editable></a>
+        <a href={href(other, path)} hreflang={other}><Editable k="nav.lang" global plain>{d.nav.lang}</Editable></a>
+      </nav>
+    </header>
+    <main><slot /></main>
+    <footer><Editable k="footer.note" global as="p">{d.footer.note}</Editable></footer>
+    <style is:global>
+      body { font-family: system-ui, sans-serif; max-width: 760px; margin: 0 auto; padding: 24px; line-height: 1.6; color: #1b1b1b; }
+      nav { display: flex; gap: 16px; }
+      footer { margin-top: 48px; color: #666; font-size: 14px; }
+    </style>
+  </body>
+</html>

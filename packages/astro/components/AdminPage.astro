@@ -1,0 +1,27 @@
+---
+/** /admin: statistics dashboard and entry to edit mode. Never indexed, never counted. */
+import WfHead from './WfHead.astro';
+import { siteConfig } from './content';
+const site = siteConfig();
+const lang = site.adminLocale ?? (site.defaultLocale === 'el' ? 'el' : 'en');
+---
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin · {site.name}</title>
+    <WfHead page="_admin" analytics={false} />
+    <style>
+      body { margin: 0; font-family: system-ui, sans-serif; }
+      @media (prefers-color-scheme: dark) { body { background: #191919; } }
+    </style>
+  </head>
+  <body>
+    <div id="wf-dashboard" data-site-name={site.name}></div>
+    <script>
+      import '@wf/astro/admin-client';
+    </script>
+  </body>
+</html>

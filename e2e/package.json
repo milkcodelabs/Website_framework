@@ -1,0 +1,13 @@
+{
+  "name": "@wf/e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "firebase emulators:exec --config ../templates/starter-site/firebase.json --only firestore,auth --project demo-starter \"node editor-flow.mjs\""
+  },
+  "dependencies": {
+    "@wf/firebase": "workspace:*",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.38.1"
+  }
+}

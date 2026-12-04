@@ -1,0 +1,13 @@
+{
+  "name": "@wf/dashboard",
+  "version": "0.1.0",
+  "description": "Statistics dashboard for signed-in editors (R4). Backend-neutral, no chart library.",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": { "@wf/core": "workspace:*", "@wf/editor": "workspace:*" }
+}

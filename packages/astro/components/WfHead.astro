@@ -1,0 +1,33 @@
+---
+/**
+ * Put once in every page's <head> (usually in the layout). Embeds the runtime config and the visitor script.
+ *   <WfHead />            normal page
+ *   <WfHead notFound />   404 page (counted as a 404, not a pageview)
+ */
+import { currentLocale, currentPageId, runtimeConfig, scriptJson, siteConfig } from './content';
+
+interface Props {
+  notFound?: boolean;
+  page?: string;
+  analytics?: boolean;
+}
+const { notFound = false, page, analytics = true } = Astro.props;
+const site = siteConfig();
+const locale = currentLocale(Astro.currentLocale);
+const pageId = page ?? currentPageId(Astro.url.pathname);
+const cfg = await runtimeConfig(locale, pageId, notFound, analytics);
+const origin = site.url.replace(/\/$/, '');
+const stripLocale = (p: string) => {
+  const parts = p.split('/');
+  return site.locales.includes(parts[1] ?? '') ? '/' + parts.slice(2).join('/') : p;
+};
+const basePath = stripLocale(Astro.url.pathname);
+const alternates = site.locales.length > 1 && !notFound
+  ? site.locales.map((l) => ({ l, href: origin + (l === site.defaultLocale ? '' : '/' + l) + basePath }))
+  : [];
+---
+<script type="application/json" id="wf-config" set:html={scriptJson(cfg)} />
+{alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
+<script>
+  import '@wf/astro/client';
+</script>

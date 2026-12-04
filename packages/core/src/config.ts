@@ -45,6 +45,8 @@ export function defineSite(config: SiteConfig): SiteConfig {
 
 /** Subset of the config the visitor runtime needs, embedded as JSON in every page. */
 export interface RuntimeConfig {
+  /** Public backend config (used to lazily start the editor backend). */
+  backend: BackendConfig;
   projectId: string;
   apiKey: string;
   databaseId: string;
@@ -58,7 +60,5 @@ export interface RuntimeConfig {
   webVitals: boolean;
   outbound: boolean;
   notFound: boolean;
-  /** URL of the lazy editor bundle. */
-  editorSrc: string;
   adminLocale: 'el' | 'en';
 }

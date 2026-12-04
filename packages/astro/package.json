@@ -1,0 +1,30 @@
+{
+  "name": "@wf/astro",
+  "version": "0.1.0",
+  "description": "Astro integration: <Editable>, <WfHead>, /admin dashboard route, build-time text baking.",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./Editable.astro": "./components/Editable.astro",
+    "./WfHead.astro": "./components/WfHead.astro",
+    "./AdminPage.astro": "./components/AdminPage.astro",
+    "./content": "./components/content.ts",
+    "./client": "./components/client.ts",
+    "./admin-client": "./components/admin-client.ts",
+    "./backends": "./components/backends.ts"
+  },
+  "files": ["dist", "components"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@wf/core": "workspace:*",
+    "@wf/dashboard": "workspace:*",
+    "@wf/editor": "workspace:*",
+    "@wf/firebase": "workspace:*",
+    "@wf/runtime": "workspace:*"
+  },
+  "peerDependencies": { "astro": "^7.0.0", "firebase": "^13.4.0" },
+  "devDependencies": { "astro": "^7.4.14" }
+}
