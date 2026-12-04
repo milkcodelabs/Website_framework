@@ -1,0 +1,36 @@
+{
+  "name": "@wf/firebase",
+  "version": "0.1.0",
+  "description": "Firebase adapter: Firestore REST for visitors, SDK for editors, Admin SDK for the overview panel, security rules.",
+  "type": "module",
+  "exports": {
+    "./rest": { "types": "./dist/rest.d.ts", "default": "./dist/rest.js" },
+    "./client": { "types": "./dist/client.d.ts", "default": "./dist/client.js" },
+    "./admin": { "types": "./dist/admin.d.ts", "default": "./dist/admin.js" },
+    "./firestore.rules": "./firestore.rules",
+    "./firestore.indexes.json": "./firestore.indexes.json"
+  },
+  "files": ["dist", "firestore.rules", "firestore.indexes.json"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test:rules": "firebase emulators:exec --only firestore --project demo-wf \"vitest run --config test/rules/vitest.config.ts\""
+  },
+  "dependencies": {
+    "@wf/core": "workspace:*"
+  },
+  "peerDependencies": {
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1"
+  },
+  "peerDependenciesMeta": {
+    "firebase": { "optional": true },
+    "firebase-admin": { "optional": true }
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^6.0.0",
+    "firebase": "^13.4.0",
+    "firebase-admin": "^14.5.1",
+    "firebase-tools": "^15.38.1"
+  }
+}
