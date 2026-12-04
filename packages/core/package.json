@@ -1,0 +1,14 @@
+{
+  "name": "@wf/core",
+  "version": "0.1.0",
+  "description": "Website framework core: interfaces, text model, sanitiser, cookieless analytics schema.",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  }
+}
