@@ -1,0 +1,17 @@
+{
+  "port": 4800,
+  "notify": true,
+  "quotaWarnAt": 0.7,
+  "sslWarnDays": 21,
+  "checkExternalLinks": false,
+  "sites": [
+    {
+      "id": "starter",
+      "name": "Starter site",
+      "url": "https://starter.example.gr",
+      "serviceAccount": "keys/starter.json",
+      "locales": ["el", "en"],
+      "defaultLocale": "el"
+    }
+  ]
+}

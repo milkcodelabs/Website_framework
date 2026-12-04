@@ -21,11 +21,26 @@ importers:
         specifier: ^5.1.2
         version: 5.1.2(@opentelemetry/api@1.10.0)(@types/node@22.20.7)(vite@8.4.1(@types/node@22.20.7)(esbuild@0.28.2)(yaml@2.9.1))
 
+  apps/overview-panel:
+    dependencies:
+      '@wf/core':
+        specifier: workspace:*
+        version: link:../../packages/core
+      '@wf/firebase':
+        specifier: workspace:*
+        version: link:../../packages/firebase
+      firebase-admin:
+        specifier: ^14.5.1
+        version: 14.5.1(@firebase/app-compat@0.5.23)(@firebase/app@0.16.7)
+
   e2e:
     dependencies:
       '@wf/firebase':
         specifier: workspace:*
         version: link:../packages/firebase
+      '@wf/overview-panel':
+        specifier: workspace:*
+        version: link:../apps/overview-panel
       firebase-admin:
         specifier: ^14.5.1
         version: 14.5.1(@firebase/app-compat@0.5.23)(@firebase/app@0.16.7)

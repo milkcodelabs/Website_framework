@@ -7,6 +7,7 @@
   },
   "dependencies": {
     "@wf/firebase": "workspace:*",
+    "@wf/overview-panel": "workspace:*",
     "firebase-admin": "^14.5.1",
     "firebase-tools": "^15.38.1"
   }

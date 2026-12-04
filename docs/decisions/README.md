@@ -20,6 +20,10 @@ Never rewrite an accepted record; supersede it with a new one.
 | [D-010](D-010-eu-data-region.md) | Data in the EU (Firestore eur3 default) | Accepted | 2026-12-04 |
 | [D-011](D-011-overview-panel-scope.md) | Overview panel scope (all extras except rebuild trigger) | Accepted | 2026-12-04 |
 | [D-012](D-012-sign-in-email-password.md) | Editor sign-in: email + password, invite-only | Accepted | 2026-12-04 |
+| [D-013](D-013-edit-mode-without-storage.md) | Edit mode via `#edit` URL, never stored flags | Accepted | 2026-12-04 |
+| [D-014](D-014-analytics-storage-and-rollups.md) | Analytics: raw events + daily rollups by the panel | Accepted | 2026-12-04 |
+| [D-015](D-015-panel-node-sqlite.md) | Panel: Node CLI + local page + node:sqlite | Accepted | 2026-12-04 |
+| [D-016](D-016-testing-strategy.md) | Testing: Vitest, emulator rules tests, Playwright e2e | Accepted | 2026-12-04 |
 
 Options considered are in
 [architecture/proposal.md](../architecture/proposal.md#decisions-to-make).

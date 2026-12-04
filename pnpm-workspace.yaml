@@ -6,3 +6,7 @@ packages:
 onlyBuiltDependencies:
   - esbuild
   - sharp
+ignoredBuiltDependencies:
+  - "@firebase/util"
+  - protobufjs
+  - re2

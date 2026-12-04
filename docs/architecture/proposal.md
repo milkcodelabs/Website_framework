@@ -1,6 +1,6 @@
 # Architecture proposal (v1, 2026-12-04)
 
-Status: **Accepted 2026-12-04** (all decisions D-002..D-012 taken; see the decision log). Kept as the record of the original proposal; the living design is in `overview.md`.
+Status: **Accepted 2026-12-04.** Kept as the record of the original proposal. The living design is [overview.md](overview.md); later refinements are D-013 to D-016 in the decision log.
 
 ## TL;DR
 

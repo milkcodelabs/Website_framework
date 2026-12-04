@@ -142,6 +142,46 @@ try {
     console.log('✓ 404 tracked');
   }
 
+  // 6. Overview panel: collect from the emulator + live preview, then render its local UI.
+  {
+    const { mkdtempSync, writeFileSync } = await import('node:fs');
+    const { tmpdir } = await import('node:os');
+    const { join } = await import('node:path');
+    const dir = mkdtempSync(join(tmpdir(), 'wf-panel-'));
+    writeFileSync(join(dir, 'sites.json'), JSON.stringify({
+      port: 4831, notify: false,
+      sites: [{ id: 'starter', name: 'Starter site', url: base + '/', emulator: true, projectId: 'demo-starter', locales: ['el', 'en'], defaultLocale: 'el' }],
+    }));
+    process.env.WF_PANEL_CONFIG = join(dir, 'sites.json');
+    const { loadConfig } = await import('@wf/overview-panel/dist/config.js');
+    const { Store } = await import('@wf/overview-panel/dist/store.js');
+    const { collectAll } = await import('@wf/overview-panel/dist/collect.js');
+    const { startServer } = await import('@wf/overview-panel/dist/server.js');
+    const cfg = loadConfig();
+    const store = new Store(cfg.dataDir);
+    const [snap] = await collectAll(cfg, store, { quiet: true });
+    assert.equal(snap.error, undefined);
+    assert.equal(snap.lastEdit.by, EMAIL);
+    assert.equal(snap.lastEdit.page, 'el/home');
+    assert.equal(snap.stats.d30.pageviews, 3);
+    assert.ok(snap.pages.some((p) => p.locale === 'en' && p.missingTranslations.includes('title')), 'missing EN translation flagged');
+    assert.equal(snap.uptime.ok, true);
+    assert.deepEqual(snap.brokenLinks, []);
+    assert.deepEqual(snap.editors, [{ email: EMAIL, role: 'editor' }]);
+    const srv = startServer(cfg, store);
+    const c = await ctx();
+    const page = await c.newPage();
+    await page.goto('http://127.0.0.1:4831/');
+    if (shots) await page.screenshot({ path: `${shots}/panel.png`, fullPage: true });
+    await page.click('text=Starter site');
+    await page.waitForSelector('text=Pages and text edits');
+    if (shots) await page.screenshot({ path: `${shots}/panel-site.png`, fullPage: true });
+    await c.close();
+    srv.close();
+    store.close();
+    console.log('✓ overview panel: last edit, stats, missing translation, uptime, no broken links, UI renders');
+  }
+
   assert.deepEqual(errors, [], 'no page errors');
 } catch (e) {
   failed = true;

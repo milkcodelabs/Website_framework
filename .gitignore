@@ -13,3 +13,4 @@ apps/overview-panel/data/
 firebase-debug.log
 firestore-debug.log
 ui-debug.log
+*-debug.log
