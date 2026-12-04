@@ -1,0 +1,23 @@
+{
+  "name": "@wf/overview-panel",
+  "version": "0.1.0",
+  "description": "Michael's local overview of all sites: last edits, stats, uptime, SSL, broken links, quota warnings (R7, D-011).",
+  "type": "module",
+  "bin": {
+    "wf-panel": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/cli.js serve",
+    "collect": "node dist/cli.js collect"
+  },
+  "dependencies": {
+    "@wf/core": "workspace:*",
+    "@wf/firebase": "workspace:*",
+    "firebase-admin": "^14.5.1"
+  },
+  "exports": {
+    "./dist/*": "./dist/*"
+  }
+}

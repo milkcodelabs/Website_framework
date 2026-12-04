@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.astro/
+*.log
+.env
+.env.*
+# Overview panel: local config, keys and data never leave Michael's machine
+apps/overview-panel/sites.local.json
+apps/overview-panel/keys/
+apps/overview-panel/data/
+*-service-account*.json
+.firebase/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+*-debug.log

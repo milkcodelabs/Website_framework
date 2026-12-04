@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import { t } from '../i18n/defaults';
+const d = t(Astro.currentLocale);
+---
+<Base title={d.about.title}>
+  <Editable k="title" as="h1" plain>{d.about.title}</Editable>
+  <Editable k="body" as="p">{d.about.body}</Editable>
+</Base>

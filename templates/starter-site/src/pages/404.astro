@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import { t } from '../i18n/defaults';
+const d = t('el');
+---
+<Base title={d.notFound.title} notFound>
+  <Editable k="title" as="h1" page="404" plain>{d.notFound.title}</Editable>
+  <a href="/"><Editable k="back" page="404" plain>{d.notFound.back}</Editable></a>
+</Base>

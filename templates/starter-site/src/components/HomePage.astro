@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import { t, href } from '../i18n/defaults';
+const locale = Astro.currentLocale ?? 'el';
+const d = t(locale);
+---
+<Base title={d.home.title}>
+  <Editable k="title" as="h1" plain>{d.home.title}</Editable>
+  <Editable k="intro" as="p" html={d.home.intro} />
+  <a href={href(locale, '/about/')}><Editable k="cta" plain>{d.home.cta}</Editable></a>
+</Base>
