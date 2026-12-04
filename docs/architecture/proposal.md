@@ -159,8 +159,8 @@ Recommendations in bold. These are mirrored in the decision log as `Proposed`.
 3. **D-004 Publish model for edits**: **live overlay + scheduled/on-demand rebuild that bakes text in** vs overlay only vs rebuild only.
 4. **D-005 Where sites live**: **framework monorepo publishes packages; each site is its own repo created from the starter template** vs all sites inside this monorepo under `sites/`.
 5. **D-006 Firebase projects**: **one Firebase project per site** vs one project hosting several sites (shared quota).
-6. **D-007 Who edits and how they sign in**: **email + password or Google sign-in, editors allow-listed per site by Michael**; does a site ever have several editors with different rights?
+6. ~~D-007~~: **Accepted: clients edit their own site, invite-only accounts.** Sign-in method (email + password recommended) still to confirm.
 7. **D-008 Text format**: **plain text + bold/italic/link** vs plain text only vs full rich text (lists, headings).
-8. **D-009 Multiple languages per site**: needed now, later, or never? (Affects the text-key model; cheap to plan for now.)
-9. **D-010 Data region**: where are most visitors? (EU visitors suggest an EU Firestore location such as `eur3`.)
+8. ~~D-009~~: **Accepted: built into the framework, enabled per site.**
+9. ~~D-010~~: **Accepted: EU, mostly Greece. Firestore eur3 by default.**
 10. **D-011 Overview panel scope**: anything beyond last edit, views, uptime and quota headroom? (e.g. SSL expiry alerts, broken links, email/desktop notification when something is wrong.)

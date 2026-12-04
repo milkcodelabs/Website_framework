@@ -14,10 +14,10 @@ Never rewrite an accepted record; supersede it with a new one.
 | D-004 | Publish model for text edits | Proposed | 2026-12-04 |
 | D-005 | Where site code lives (separate repos vs monorepo) | Proposed | 2026-12-04 |
 | D-006 | One Firebase project per site vs shared | Proposed | 2026-12-04 |
-| D-007 | Editors and sign-in method | Proposed | 2026-12-04 |
+| [D-007](D-007-clients-edit-their-own-sites.md) | Clients edit their own sites; invite-only editors | Accepted | 2026-12-04 |
 | D-008 | Editable text format | Proposed | 2026-12-04 |
-| D-009 | Multiple languages per site | Proposed | 2026-12-04 |
-| D-010 | Data region | Proposed | 2026-12-04 |
+| [D-009](D-009-multi-language-per-site.md) | Multi-language built in, enabled per site | Accepted | 2026-12-04 |
+| [D-010](D-010-eu-data-region.md) | Data in the EU (Firestore eur3 default) | Accepted | 2026-12-04 |
 | D-011 | Overview panel scope | Proposed | 2026-12-04 |
 
 Options and recommendations for the proposed items are in

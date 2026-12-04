@@ -46,6 +46,13 @@ Back-of-envelope for one site at 1k visits/month (~3k pageviews):
   <https://plausible.io/blog/legal-assessment-gdpr-eprivacy>
 - This is not legal advice. Each site still needs a short privacy policy that describes what is collected.
 
+## Audience and users (from Michael, 2026-12-04)
+
+- Visitors of all sites are mostly in the **EU, mainly Greece**. GDPR applies (Greek authority: HDPA).
+- **Editors are the clients** who own each site, not only Michael. They are non-technical and mostly Greek-speaking.
+- Some sites need **several languages** (per-site choice). The framework must support it from the start.
+- Michael has enabled Claude's account memory, but the repo stays the source of truth for decisions.
+
 ## Glossary
 
 - **Site**: one custom website built on the framework, with its own domain and Firebase project.
