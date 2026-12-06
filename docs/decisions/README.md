@@ -27,6 +27,7 @@ Never rewrite an accepted record; supersede it with a new one.
 | [D-017](D-017-sites-in-monorepo-until-published.md) | Migrated sites live in `sites/<name>` until packages are published | Accepted | 2026-12-04 |
 | [D-018](D-018-no-third-party-requests-before-consent.md) | No third-party requests on load (self-hosted fonts, click-to-load maps) | Proposed | 2026-12-04 |
 | [D-019](D-019-site-migration-rules.md) | How existing sites are migrated (read-only source, editable scope, redirects) | Proposed | 2026-12-04 |
+| [D-020](D-020-standalone-site-folders.md) | A site can live in its own folder with the framework cloned into `framework/` | Accepted | 2026-12-06 |
 
 Options considered are in
 [architecture/proposal.md](../architecture/proposal.md#decisions-to-make).
