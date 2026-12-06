@@ -14,7 +14,8 @@
     "site:dev": "pnpm --filter starter-site dev",
     "site:build": "pnpm --filter starter-site build",
     "panel": "pnpm --filter @wf/overview-panel start",
-    "test:e2e": "pnpm --filter @wf/e2e test"
+    "test:e2e": "pnpm --filter @wf/e2e test",
+    "demo": "pnpm --filter @wf/e2e demo"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",

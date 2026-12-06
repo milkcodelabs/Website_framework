@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "astro dev",
-    "dev:emulator": "WF_EMULATOR=1 astro dev",
+    "dev:emulator": "cross-env WF_EMULATOR=1 astro dev",
     "emulators": "firebase emulators:start --only firestore,auth --project demo-starter",
     "build": "astro build",
     "preview": "astro preview",
@@ -14,10 +14,12 @@
   "dependencies": {
     "@wf/astro": "workspace:*",
     "@wf/core": "workspace:*",
+    "@wf/firebase": "workspace:*",
     "astro": "^7.4.14",
     "firebase": "^13.4.0"
   },
   "devDependencies": {
+    "cross-env": "^10.1.0",
     "firebase-tools": "^15.38.1"
   }
 }

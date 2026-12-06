@@ -16,5 +16,7 @@
 7. **Panel**: add the site to `apps/overview-panel/sites.local.json`.
 8. **Privacy policy**: mention cookieless, anonymous statistics stored in the EU, and that editor sign-in uses Firebase Auth.
 
-Local development without a Firebase project: `pnpm emulators` in one terminal, `pnpm dev:emulator` in another,
-then create a test editor with the Auth emulator UI (http://localhost:4000) and an `editors/{uid}` doc with `role: "editor"`.
+Local development without a Firebase project: from the repo root, `pnpm demo` runs the starter site on the emulators
+with demo editor logins and the panel ([local-testing.md](local-testing.md)). For hot reload while building pages:
+`pnpm emulators` in one terminal and `pnpm dev:emulator` in another (in the site folder), then add a user in the Auth
+emulator UI (http://localhost:4000) plus an `editors/{uid}` doc with `role: "editor"`.
