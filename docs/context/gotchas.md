@@ -21,3 +21,8 @@ Each entry: what, when verified, source.
   `plain` Editable became `<br>`. Use an explicit `<br />` for a line break.
 - **Firebase Hosting emulator** serves `dist/` with the real `firebase.json`, so redirects and headers can be tested locally
   (`--only hosting`, port set in `emulators.hosting`) (2026-12-04).
+- **The Firestore emulator needs Java 21+** (2026-12-06, firebase-tools 15.38 prints "no longer supports Java version before 21").
+- **A site must depend on `@wf/firebase` directly** (2026-12-06). `firebase.json` points at `node_modules/@wf/firebase/firestore.rules`; without the dependency the emulator silently ran with open rules and `firebase deploy` would fail. Fixed in the starter site.
+- **`astro preview` survives being killed by its parent** (2026-12-06): it ends up orphaned and keeps the port. `pnpm demo` serves `dist/` with its own small static server instead.
+- **`VAR=1 cmd` in package scripts fails on Windows**; use `cross-env` (2026-12-06).
+- **`e2e` needs `playwright` installed separately** (not a dependency); the cloud sessions have it preinstalled.
