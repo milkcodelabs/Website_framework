@@ -1,0 +1,220 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="participate">
+  <section class="page-hero">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        Συμμετοχή
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Γίνε μέρος του Shaping Education Forum.
+      </Editable>
+      <Editable as="p" class="lead" k="hero.lead">
+        Έχεις άποψη για το σχολείο σου; Θέλεις να τη μοιραστείς, να ακούσεις διαφορετικές οπτικές και να συμβάλεις στη διαμόρφωση προτάσεων για την εκπαίδευση;
+      </Editable>
+    </div>
+  </section>
+  <nav aria-label="Ενότητες σελίδας" class="subnav">
+    <div class="container">
+      <ul>
+        <li>
+          <a href="#benefits">
+            <Editable k="subnav.a" plain>
+              Τι θα κερδίσεις
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#who">
+            <Editable k="subnav.a2" plain>
+              Ποιος μπορεί
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#timeline">
+            <Editable k="subnav.a3" plain>
+              Χρονοδιάγραμμα
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="#register">
+            <Editable k="subnav.a4" plain>
+              Δήλωσε συμμετοχή
+            </Editable>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+  <section class="section" id="benefits">
+    <div class="container split split--top">
+      <div>
+        <Editable class="eyebrow" k="benefits.eyebrow" plain>
+          Τι θα κερδίσεις
+        </Editable>
+        <Editable as="h2" k="benefits.h2" plain>
+          Τι θα κερδίσεις από τη συμμετοχή σου;
+        </Editable>
+        <Editable as="p" class="lead" k="benefits.lead">
+          Το Shaping Education Forum σε προσκαλεί να συμμετάσχεις σε μια κοινή προσπάθεια που δίνει χώρο στις μαθητικές φωνές.
+        </Editable>
+      </div>
+      <ul class="check-list">
+        <li>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+          </svg>
+          <Editable k="benefits.li">Θα εκφράσεις τις ιδέες σου σε έναν οργανωμένο χώρο διαλόγου.</Editable>
+        </li>
+        <li>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+          </svg>
+          <Editable k="benefits.li2">Θα αναπτύξεις δεξιότητες επιχειρηματολογίας και ενεργητικής ακρόασης.</Editable>
+        </li>
+        <li>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+          </svg>
+          <Editable k="benefits.li3">Θα συνεργαστείς με μαθητές από διαφορετικά σχολεία.</Editable>
+        </li>
+        <li>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+          </svg>
+          <Editable k="benefits.li4">Θα συμμετάσχεις σε μια διαδικασία συλλογικής λήψης αποφάσεων.</Editable>
+        </li>
+        <li>
+          <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" viewBox="0 0 24 24">
+            <path d="m5 12.5 4.5 4.5L19 7.5"></path>
+          </svg>
+          <Editable k="benefits.li5">Θα συμβάλεις στη δημιουργία προτάσεων που θα παρουσιαστούν στον Δήμο Θεσσαλονίκης.</Editable>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="section section--white" id="who">
+    <div class="container">
+      <div class="section-head">
+        <Editable class="eyebrow eyebrow--teal" k="who.eyebrow" plain>
+          Ποιος μπορεί να συμμετάσχει
+        </Editable>
+        <Editable as="h2" k="who.h2" plain>
+          Ποιος μπορεί να συμμετάσχει;
+        </Editable>
+      </div>
+      <div class="card-grid card-grid--3">
+        <div class="callout">
+          <div class="callout__icon">
+            <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M12 3 3 8l9 5 9-5-9-5Z"></path>
+              <path d="M7 10.5V16c0 1.5 2.2 3 5 3s5-1.5 5-3v-5.5"></path>
+            </svg>
+          </div>
+          <div>
+            <Editable as="h3" k="who.h3" plain>
+              Μαθητές Γυμνασίου &amp; Λυκείου
+            </Editable>
+            <Editable as="p" k="who.p">
+              Το Forum απευθύνεται σε όλους τους μαθητές Γυμνασίου και Λυκείου της Ελλάδας. Μία από τις έξι επιτροπές θα πραγματοποιηθεί online.
+            </Editable>
+          </div>
+        </div>
+        <div class="callout callout--sun">
+          <div class="callout__icon">
+            <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M4 5h16v11H9l-5 4V5Z"></path>
+            </svg>
+          </div>
+          <div>
+            <Editable as="h3" k="who.h32" plain>
+              Δε χρειάζεται να έχεις προηγούμενη εμπειρία.
+            </Editable>
+            <Editable as="p" k="who.p2">
+              Το Forum είναι σχεδιασμένο ώστε οι συμμετέχοντες να προετοιμαστούν κατάλληλα πριν από τις τελικές συζητήσεις.
+            </Editable>
+          </div>
+        </div>
+        <div class="callout callout--coral">
+          <div class="callout__icon">
+            <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+              <path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.2 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10Z"></path>
+            </svg>
+          </div>
+          <div>
+            <Editable as="h3" k="who.h33" plain>
+              Η συμμετοχή είναι δωρεάν.
+            </Editable>
+            <Editable as="p" k="who.p3">
+              Το Forum διοργανώνεται από εθελοντές.
+            </Editable>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="timeline">
+    <div class="container split split--top">
+      <div>
+        <Editable as="h2" k="timeline.h2" plain>
+          Χρονοδιάγραμμα
+        </Editable>
+      </div>
+      <div class="callout callout--sun tba">
+        <div class="callout__icon">
+          <svg aria-hidden="true" fill="none" stroke="#16252D" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" viewBox="0 0 24 24">
+            <rect height="16" rx="3" width="18" x="3" y="5"></rect>
+            <path d="M3 10h18M8 3v4M16 3v4"></path>
+          </svg>
+        </div>
+        <div>
+          <Editable as="h3" k="timeline.h3" plain>
+            Θα ανακοινωθεί σύντομα
+          </Editable>
+          <Editable as="p" k="timeline.p">
+            Το αναλυτικό χρονοδιάγραμμα του Forum θα ανακοινωθεί σύντομα. Ακολούθησε το{' '}
+            <a href="https://www.instagram.com/shapingeducationforum/" rel="noopener" target="_blank">
+              @shapingeducationforum
+            </a>{' '}
+            στο Instagram για ενημερώσεις.
+          </Editable>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--ink" id="register">
+    <div class="container">
+      <div class="section-head">
+        <Editable class="eyebrow eyebrow--sun" k="register.eyebrow" plain>
+          Δήλωσε συμμετοχή
+        </Editable>
+        <Editable as="h2" k="register.h2" plain>
+          Η άποψή σου έχει θέση.
+        </Editable>
+        <Editable as="p" class="lead" k="register.lead">
+          Η συμμετοχή είναι δωρεάν και πραγματοποιείται ατομικά, μέσω της φόρμας συμμετοχής, όπου συμπληρώνεις το όνομα του σχολείου σου και την πόλη του.
+        </Editable>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--coral" data-register href="#register">
+          <Editable k="register.btn" plain>
+            Δήλωσε συμμετοχή
+          </Editable>{' '}
+          <Arrow />
+        </a>
+        <a class="btn btn--ghost" href="/faq/">
+          <Editable k="register.btn2" plain>
+            Συχνές ερωτήσεις
+          </Editable>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

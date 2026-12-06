@@ -1,0 +1,167 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="faq">
+  <section class="page-hero">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        FAQ
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Συχνές Ερωτήσεις
+      </Editable>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="faq">
+        <details>
+          <summary>
+            <Editable k="s2.summary" plain>
+              Τι είναι το Shaping Education Forum;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p">
+              Το Shaping Education Forum είναι μια μαθητική πρωτοβουλία που δίνει στους μαθητές τη δυνατότητα να εκφράσουν τις απόψεις τους για την εκπαίδευση,
+              να συνεργαστούν και να διαμορφώσουν συγκεκριμένες προτάσεις μέσα από θεματικές επιτροπές.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary2" plain>
+              Ποιος μπορεί να συμμετάσχει;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p2">
+              Το Forum απευθύνεται σε όλους τους μαθητές Γυμνασίου και Λυκείου της Ελλάδας. Μία από τις έξι επιτροπές θα πραγματοποιηθεί online.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary3" plain>
+              Υπάρχει κόστος συμμετοχής;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p3">
+              Όχι. Η συμμετοχή στο Shaping Education Forum είναι δωρεάν.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary4" plain>
+              Χρειάζεται προηγούμενη εμπειρία σε debate ή MUN;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p4">
+              Όχι. Το Forum περιλαμβάνει διαδικασία προετοιμασίας που βοηθά τους συμμετέχοντες να εξοικειωθούν με την επιχειρηματολογία, τον διάλογο και τη
+              συνεργασία.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary5" plain>
+              Πώς μπορώ να συμμετάσχω;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p5">
+              Η συμμετοχή πραγματοποιείται ατομικά, μέσω της{' '}
+              <a data-register href="/participate/#register">
+                φόρμας συμμετοχής
+              </a>
+              , όπου συμπληρώνεις το όνομα του σχολείου σου και την πόλη του.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary6" plain>
+              Τι είναι το Shaping Education Charter;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p6">
+              Το Shaping Education Charter είναι το τελικό κείμενο του Forum, στο οποίο συγκεντρώνονται οι προτάσεις που διαμορφώνουν οι μαθητές μέσα από τις
+              θεματικές επιτροπές. Το κείμενο παρουσιάζεται στον Δήμο Θεσσαλονίκης και στα σχολεία.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary7" plain>
+              Πότε και πού θα πραγματοποιηθεί το Forum;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p7">
+              Το Shaping Education Forum θα πραγματοποιηθεί στις 6–7 Φεβρουαρίου 2027 στη Θεσσαλονίκη. Μία από τις έξι επιτροπές θα πραγματοποιηθεί online.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary8" plain>
+              Ποιος διοργανώνει το Forum;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p8">
+              Το Shaping Education Forum διοργανώνεται από εθελοντές, σε συνεργασία με τη{' '}
+              <a class="nm-link" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+                Novus Mente
+              </a>{' '}
+              και υπό την αιγίδα του Δήμου Θεσσαλονίκης.
+            </Editable>
+          </div>
+        </details>
+        <details>
+          <summary>
+            <Editable k="s2.summary9" plain>
+              Πώς μπορώ να επικοινωνήσω με την οργανωτική ομάδα;
+            </Editable>
+          </summary>
+          <div class="faq__body">
+            <Editable as="p" k="s2.p9">
+              Μπορείς να επικοινωνήσεις μαζί μας στο email <a href="mailto:shapingeducationforum@gmail.com">shapingeducationforum@gmail.com</a>, στο τηλέφωνο{' '}
+              <a href="tel:+306999522779">+30 699 952 2779</a> ή μέσω του Instagram του Shaping Education Forum,{' '}
+              <a href="https://www.instagram.com/shapingeducationforum/" rel="noopener" target="_blank">
+                @shapingeducationforum
+              </a>
+              .
+            </Editable>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section class="section section--flush-top">
+    <div class="container">
+      <div class="cta-band">
+        <img alt="" aria-hidden="true" class="cta-band__deco" src="/assets/brand/logo-mark.svg" />
+        <div>
+          <Editable as="h2" k="s3.h2" plain>
+            Η άποψή σου έχει θέση.
+          </Editable>
+        </div>
+        <a class="btn btn--ink" data-register href="/participate/#register">
+          <Editable k="s3.btn" plain>
+            Δήλωσε συμμετοχή
+          </Editable>{' '}
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

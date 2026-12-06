@@ -13,6 +13,14 @@ Each entry: what, when verified, source.
 - **`node:sqlite`** needs Node ≥ 22.13 and prints an ExperimentalWarning on Node 22 (D-015).
 - **TypeScript is pinned to 6.0.x**; 7.x (native compiler) was available but not adopted yet.
 - **Spark quota exceeded** means the product stops until reset (daily for Firestore/Hosting transfer), never a bill.
+- **Links inside editable text lose `class`, `target` and `data-*`** (sanitiser, D-008) (2026-12-04, SEF migration). Style them by
+  context or `href` (e.g. `[data-edit] a[href^="https://…"]`) and add behaviour with a delegated click handler.
+- **Editable wraps text in spans**, so CSS like `.hero__meta span { … }` written for one decorative span now hits the text too.
+  Narrow such selectors when migrating (2026-12-04).
+- **Editable default text: source whitespace collapses** (fixed 2026-12-04). Before, line breaks from code formatting in a
+  `plain` Editable became `<br>`. Use an explicit `<br />` for a line break.
+- **Firebase Hosting emulator** serves `dist/` with the real `firebase.json`, so redirects and headers can be tested locally
+  (`--only hosting`, port set in `emulators.hosting`) (2026-12-04).
 - **The Firestore emulator needs Java 21+** (2026-12-06, firebase-tools 15.38 prints "no longer supports Java version before 21").
 - **A site must depend on `@wf/firebase` directly** (2026-12-06). `firebase.json` points at `node_modules/@wf/firebase/firestore.rules`; without the dependency the emulator silently ran with open rules and `firebase deploy` would fail. Fixed in the starter site.
 - **`astro preview` survives being killed by its parent** (2026-12-06): it ends up orphaned and keeps the port. `pnpm demo` serves `dist/` with its own small static server instead.
