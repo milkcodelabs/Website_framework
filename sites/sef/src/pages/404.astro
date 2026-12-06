@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="404">
+  <section class="page-hero page-hero--404">
+    <img alt="" aria-hidden="true" class="page-hero__deco" src="/assets/brand/logo-mark.svg" />
+    <div class="container">
+      <Editable class="eyebrow" k="hero.eyebrow" plain>
+        404
+      </Editable>
+      <Editable as="h1" k="hero.h1" plain>
+        Η σελίδα δεν βρέθηκε.
+      </Editable>
+      <div class="btn-row">
+        <a class="btn btn--coral" href="/">
+          <Editable k="hero.btn" plain>
+            Αρχική
+          </Editable>{' '}
+          <Arrow />
+        </a>
+        <a class="btn btn--ghost" href="/contact/">
+          <Editable k="hero.btn2" plain>
+            Επικοινωνία
+          </Editable>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,415 @@
+---
+import Base from '../layouts/Base.astro';
+import Editable from '@wf/astro/Editable.astro';
+import Arrow from '../components/Arrow.astro';
+---
+
+<Base page="home">
+  <section class="hero">
+    <div class="container hero__grid">
+      <div>
+        <p class="hero__meta">
+          <Editable k="hero.meta" plain>
+            06–07 Φεβρουαρίου 2027
+          </Editable>{' '}
+          <Editable aria-hidden="true" k="hero.span" plain>
+            /
+          </Editable>{' '}
+          <Editable k="hero.meta2" plain>
+            Θεσσαλονίκη
+          </Editable>
+        </p>
+        <h1>
+          <Editable k="hero.h1" plain>
+            Η εκπαίδευση που θέλουμε
+          </Editable>{' '}
+          <Editable class="accent" k="hero.accent" plain>
+            ξεκινά από εμάς.
+          </Editable>
+        </h1>
+        <Editable as="p" class="hero__sub" k="hero.sub">
+          Οι μαθητές σχεδιάζουν το σχολείο που θέλουν.
+        </Editable>
+        <Editable as="p" class="lead" k="hero.lead">
+          Μαθητές από διαφορετικά σχολεία συναντιούνται, ανταλλάσσουν απόψεις και συνεργάζονται για να διαμορφώσουν προτάσεις για το σχολείο του σήμερα και του
+          αύριο. <strong>Η συμμετοχή είναι δωρεάν.</strong>
+        </Editable>
+        <div class="btn-row">
+          <a class="btn btn--coral" data-register href="/participate/#register">
+            <Editable k="hero.btn" plain>
+              Δήλωσε συμμετοχή
+            </Editable>{' '}
+            <Arrow />
+          </a>
+          <a class="btn btn--ghost" href="/about/">
+            <Editable k="hero.btn2" plain>
+              Γνώρισε το Forum
+            </Editable>
+          </a>
+        </div>
+      </div>
+      <div aria-hidden="true" class="hero__art">
+        <img alt="" class="mark" src="/assets/brand/logo-mark.svg" />
+        <Editable class="bubble-tag bubble-tag--speak" k="hero.bubble-tag" plain>
+          Speak.
+        </Editable>
+        <Editable class="bubble-tag bubble-tag--listen" k="hero.bubble-tag2" plain>
+          Listen.
+        </Editable>
+        <Editable class="bubble-tag bubble-tag--shape" k="hero.bubble-tag3" plain>
+          Shape.
+        </Editable>
+      </div>
+    </div>
+  </section>
+  <section class="stats-wrap">
+    <div class="container">
+      <div class="stats">
+        <div class="stat">
+          <Editable as="div" class="stat__num" k="stats.num">
+            6
+          </Editable>
+          <Editable as="div" class="stat__label" k="stats.label">
+            θεματικές επιτροπές, η μία online
+          </Editable>
+        </div>
+        <div class="stat">
+          <Editable as="div" class="stat__num" k="stats.num2">
+            2
+          </Editable>
+          <Editable as="div" class="stat__label" k="stats.label2">
+            ημέρες, 06–07 Φεβρουαρίου 2027
+          </Editable>
+        </div>
+        <div class="stat">
+          <Editable as="div" class="stat__num" k="stats.num3">
+            1
+          </Editable>
+          <Editable as="div" class="stat__label" k="stats.label3">
+            Shaping Education Charter
+          </Editable>
+        </div>
+        <div class="stat">
+          <Editable as="div" class="stat__num" k="stats.num4">
+            0
+          </Editable>
+          <Editable as="div" class="stat__label" k="stats.label4">
+            προηγούμενη εμπειρία που χρειάζεται
+          </Editable>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container split">
+      <div>
+        <Editable class="eyebrow" k="s3.eyebrow" plain>
+          Το Forum
+        </Editable>
+        <Editable as="h2" k="s3.h2" plain>
+          Τι είναι το Shaping Education Forum;
+        </Editable>
+        <div class="prose">
+          <Editable as="p" k="s3.p">
+            Το Shaping Education Forum είναι μια μαθητική πρωτοβουλία που φιλοδοξεί να φέρει τη μαθητική φωνή στο επίκεντρο του διαλόγου για την εκπαίδευση.
+          </Editable>
+          <Editable as="p" k="s3.p2">
+            Μέσα από μια οργανωμένη διαδικασία συμμετοχής, οι μαθητές αποκτούν την ευκαιρία να εκφράσουν τις απόψεις τους, να εξετάσουν διαφορετικές οπτικές και
+            να συνεργαστούν για τη διαμόρφωση προτάσεων που ανταποκρίνονται στις πραγματικές ανάγκες της σχολικής κοινότητας.
+          </Editable>
+          <Editable as="p" k="s3.p3">
+            Το Forum διοργανώνεται από εθελοντές.
+          </Editable>
+        </div>
+        <a class="link-arrow" href="/about/">
+          <Editable k="s3.link-arrow" plain>
+            Γνώρισε το Forum
+          </Editable>{' '}
+          <Arrow />
+        </a>
+      </div>
+      <div>
+        <div class="quote-card">
+          <p>
+            <Editable k="s3.p4" plain>
+              Πολλές φωνές.
+            </Editable>{' '}
+            <Editable class="text-sun" k="s3.text-sun" plain>
+              Ένας κοινός χάρτης προτάσεων.
+            </Editable>
+          </p>
+          <Editable as="small" k="s3.small">
+            Γιατί οι άνθρωποι που βιώνουν καθημερινά το σχολείο έχουν ουσιαστικό λόγο για το πώς μπορεί να εξελιχθεί.
+          </Editable>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <Editable class="eyebrow eyebrow--teal" k="s4.eyebrow" plain>
+          Η φιλοσοφία μας
+        </Editable>
+        <Editable as="h2" k="s4.h2" plain>
+          Speak. Listen. Shape.
+        </Editable>
+      </div>
+      <div class="pillars">
+        <article class="pillar pillar--speak">
+          <Editable as="div" class="pillar__num" k="s4.num">
+            01
+          </Editable>
+          <Editable as="h3" k="s4.h3" plain>
+            Speak
+          </Editable>
+          <Editable as="div" class="pillar__gr" k="s4.gr">
+            Εκφράσου.
+          </Editable>
+          <Editable as="p" k="s4.p">
+            Κάθε μαθητής έχει τη δυνατότητα να πάρει θέση, να εκφράσει τις ιδέες του και να υποστηρίξει τις απόψεις του με επιχειρήματα.
+          </Editable>
+        </article>
+        <article class="pillar pillar--listen">
+          <Editable as="div" class="pillar__num" k="s4.num2">
+            02
+          </Editable>
+          <Editable as="h3" k="s4.h32" plain>
+            Listen
+          </Editable>
+          <Editable as="div" class="pillar__gr" k="s4.gr2">
+            Άκου.
+          </Editable>
+          <Editable as="p" k="s4.p2">
+            Ο ουσιαστικός διάλογος ξεκινά όταν είμαστε πρόθυμοι να ακούσουμε. Οι συμμετέχοντες καλούνται να εξετάσουν διαφορετικές οπτικές, να διαφωνήσουν με
+            σεβασμό και να αναζητήσουν κοινά σημεία.
+          </Editable>
+        </article>
+        <article class="pillar pillar--shape">
+          <Editable as="div" class="pillar__num" k="s4.num3">
+            03
+          </Editable>
+          <Editable as="h3" k="s4.h33" plain>
+            Shape
+          </Editable>
+          <Editable as="div" class="pillar__gr" k="s4.gr3">
+            Διαμόρφωσε.
+          </Editable>
+          <Editable as="p" k="s4.p3">
+            Μέσα από τη συνεργασία και τη σύνθεση διαφορετικών απόψεων, οι μαθητές διαμορφώνουν συγκεκριμένες προτάσεις που αποτυπώνονται στο τελικό Shaping
+            Education Charter.
+          </Editable>
+        </article>
+      </div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="section-head section-head--row">
+        <div>
+          <Editable class="eyebrow" k="s5.eyebrow" plain>
+            Επιτροπές
+          </Editable>
+          <Editable as="h2" k="s5.h2" plain>
+            Έξι επιτροπές. Μία κοινή προσπάθεια.
+          </Editable>
+          <Editable as="p" class="lead" k="s5.lead">
+            Το Shaping Education Forum οργανώνεται γύρω από έξι θεματικές επιτροπές, καθεμία αφιερωμένη σε διαφορετικές πτυχές της σύγχρονης σχολικής
+            πραγματικότητας. Μία από τις έξι επιτροπές θα πραγματοποιηθεί online.
+          </Editable>
+        </div>
+        <a class="text-link" href="/committees/">
+          <Editable k="s5.text-link" plain>
+            Δες όλες τις επιτροπές
+          </Editable>
+        </a>
+      </div>
+      <ol class="committee-list">
+        <li>
+          <a href="/committees/#c1">
+            <Editable class="committee-list__num" k="s5.num" plain>
+              01
+            </Editable>
+            <Editable class="committee-list__title" k="s5.title" plain>
+              Περιεχόμενο του Σχολείου
+            </Editable>
+            <Editable class="committee-list__q" k="s5.q" plain>
+              Τι αξίζει να μαθαίνουμε;
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="/committees/#c2">
+            <Editable class="committee-list__num" k="s5.num2" plain>
+              02
+            </Editable>
+            <Editable class="committee-list__title" k="s5.title2" plain>
+              Διδασκαλία &amp; Αξιολόγηση
+            </Editable>
+            <Editable class="committee-list__q" k="s5.q2" plain>
+              Πώς μαθαίνουμε καλύτερα;
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="/committees/#c3">
+            <Editable class="committee-list__num" k="s5.num3" plain>
+              03
+            </Editable>
+            <Editable class="committee-list__title" k="s5.title3" plain>
+              Σχέσεις Μαθητών–Καθηγητών
+            </Editable>
+            <Editable class="committee-list__q" k="s5.q3" plain>
+              Πώς χτίζουμε ένα σχολείο εμπιστοσύνης;
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="/committees/#c4">
+            <Editable class="committee-list__num" k="s5.num4" plain>
+              04
+            </Editable>
+            <Editable class="committee-list__title" k="s5.title4" plain>
+              Ψυχική Υγεία
+            </Editable>
+            <Editable class="committee-list__q" k="s5.q4" plain>
+              Πώς δημιουργούμε ένα σχολείο που στηρίζει;
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="/committees/#c5">
+            <Editable class="committee-list__num" k="s5.num5" plain>
+              05
+            </Editable>
+            <Editable class="committee-list__title" k="s5.title5" plain>
+              Σχολείο για Όλους
+            </Editable>
+            <Editable class="committee-list__q" k="s5.q5" plain>
+              Πώς διασφαλίζουμε ίσες ευκαιρίες;
+            </Editable>
+          </a>
+        </li>
+        <li>
+          <a href="/committees/#c6">
+            <Editable class="committee-list__num" k="s5.num6" plain>
+              06
+            </Editable>
+            <Editable class="committee-list__title" k="s5.title6" plain>
+              Σχολείο &amp; Κοινωνία
+            </Editable>
+            <Editable class="committee-list__q" k="s5.q6" plain>
+              Πώς συνδέεται το σχολείο με τον κόσμο;
+            </Editable>
+          </a>
+        </li>
+      </ol>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="container">
+      <div class="section-head">
+        <Editable class="eyebrow eyebrow--teal" k="s6.eyebrow" plain>
+          Σε συνεργασία με
+        </Editable>
+      </div>
+      <article class="partner-feature">
+        <a class="partner-feature__logo" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+          <img alt="Novus Mente" height="48" src="/assets/partners/novus-mente.svg" width="282" />
+        </a>
+        <div class="partner-feature__body">
+          <Editable as="h2" k="s6.h2" plain>
+            Novus Mente
+          </Editable>
+          <Editable as="p" class="partner-feature__tagline" k="s6.tagline">
+            Καινοτόμα εκπαιδευτικά προγράμματα για εφήβους
+          </Editable>
+          <Editable as="p" k="s6.p">
+            H{' '}
+            <a class="nm-link" href="https://www.novusmente.gr" rel="noopener" target="_blank">
+              Novus Mente
+            </a>{' '}
+            αποτελεί τον εκπαιδευτικό φορέα σχεδιασμού και υλοποίησης του Forum, συμβάλλοντας στη μεθοδολογία, στην εκπαιδευτική προετοιμασία και στον
+            συντονισμό της διαδικασίας.
+          </Editable>
+          <ul class="social-links">
+            <li>
+              <a href="https://www.novusmente.gr" rel="noopener" target="_blank">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"></path>
+                </svg>
+                <Editable k="s6.a" plain>
+                  novusmente.gr
+                </Editable>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/novusmente/" rel="noopener" target="_blank">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <rect height="18" rx="5" width="18" x="3" y="3"></rect>
+                  <circle cx="12" cy="12" r="4"></circle>
+                  <circle cx="17.5" cy="6.5" fill="currentColor" r=".8"></circle>
+                </svg>
+                <Editable k="s6.a2" plain>
+                  Instagram
+                </Editable>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/profile.php?id=61561013215350" rel="noopener" target="_blank">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V10H6.5v3.5H9V21h3.5v-7.5H15l.5-3.5h-3V7a1 1 0 0 1 1-1H15V3Z"></path>
+                </svg>
+                <Editable k="s6.a3" plain>
+                  Facebook
+                </Editable>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.tiktok.com/@novusmente" rel="noopener" target="_blank">
+                <svg aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewBox="0 0 24 24">
+                  <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"></path>
+                  <path d="M14 3c.4 2.6 2.2 4.4 5 4.6"></path>
+                </svg>
+                <Editable k="s6.a4" plain>
+                  TikTok
+                </Editable>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </article>
+      <p class="partner-also">
+        <Editable k="s6.partner-also" plain>
+          Υπό την αιγίδα του
+        </Editable>{' '}
+        <a href="https://thessaloniki.gr" rel="noopener" target="_blank">
+          <img alt="Δήμου Θεσσαλονίκης" height="54" src="/assets/partners/dimos-thessalonikis.png" width="163" />
+        </a>
+      </p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <div class="cta-band">
+        <img alt="" aria-hidden="true" class="cta-band__deco" src="/assets/brand/logo-mark.svg" />
+        <div>
+          <Editable as="h2" k="s7.h2" plain>
+            Η άποψή σου έχει θέση.
+          </Editable>
+          <Editable as="p" k="s7.p">
+            Η συμμετοχή είναι δωρεάν. Δε χρειάζεται να έχεις προηγούμενη εμπειρία. Το Forum είναι σχεδιασμένο ώστε οι συμμετέχοντες να προετοιμαστούν κατάλληλα
+            πριν από τις τελικές συζητήσεις.
+          </Editable>
+        </div>
+        <a class="btn btn--ink" data-register href="/participate/#register">
+          <Editable k="s7.btn" plain>
+            Δήλωσε συμμετοχή
+          </Editable>{' '}
+          <Arrow />
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>

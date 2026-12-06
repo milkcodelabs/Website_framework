@@ -3,7 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "firebase emulators:exec --config ../templates/starter-site/firebase.json --only firestore,auth --project demo-starter \"node editor-flow.mjs\""
+    "test": "firebase emulators:exec --config ../templates/starter-site/firebase.json --only firestore,auth --project demo-starter \"node editor-flow.mjs\"",
+    "test:sef": "cd ../sites/sef && WF_EMULATOR=1 npx astro build && firebase emulators:exec --only firestore,auth,hosting --project demo-sef \"node ../../e2e/sef-smoke.mjs\""
   },
   "dependencies": {
     "@wf/firebase": "workspace:*",
