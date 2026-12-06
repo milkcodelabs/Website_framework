@@ -13,4 +13,6 @@ While working:
 6. Keep `validateEvent()` in `packages/core/src/analytics.ts` and `validEvent()` in `packages/firebase/firestore.rules` in sync.
 7. Keep `docs/architecture/overview.md` current when structure changes.
 
+Workflow: push straight to `main` (Michael, 2026-12-06: private repo, no PRs needed). Use a branch + PR only for risky changes he should review first.
+
 Commands: `pnpm build`, `pnpm test`, `pnpm test:rules`, `pnpm test:e2e`, `pnpm site:build`.
