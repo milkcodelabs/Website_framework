@@ -37,9 +37,19 @@ export function emptyRollup(day: string): DailyRollup {
   };
 }
 
+/**
+ * Counter keys come from anonymous visitors, so they must be safe as object keys and as Firestore field
+ * names: `__proto__` would pollute prototypes and `__x__` is reserved by Firestore (D-022).
+ */
+export function safeKey(k: string): string {
+  return k === '__proto__' || /^__.*__$/.test(k) ? `~${k}` : k;
+}
+const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k);
+
 const inc = (c: Counter, k: string | undefined, n = 1) => {
   if (!k) return;
-  c[k] = (c[k] ?? 0) + n;
+  k = safeKey(k);
+  c[k] = (own(c, k) ? c[k]! : 0) + n;
 };
 
 /** Rolls up events for one day. Events from other days are ignored. */
@@ -52,7 +62,7 @@ export function rollupDay(day: string, events: Iterable<AnalyticsEvent>): DailyR
         r.pageviews++;
         inc(r.pages, e.p);
         inc(r.locales, e.l);
-        r.hours[e.h] = (r.hours[e.h] ?? 0) + 1;
+        if (Number.isInteger(e.h) && e.h >= 0 && e.h <= 23) r.hours[e.h] = (r.hours[e.h] ?? 0) + 1;
         if (e.u) {
           r.visits++;
           inc(r.entryPages, e.p);
@@ -66,7 +76,7 @@ export function rollupDay(day: string, events: Iterable<AnalyticsEvent>): DailyR
         }
         break;
       case 'engagement':
-        if (typeof e.s === 'number') {
+        if (typeof e.s === 'number' && Number.isFinite(e.s)) {
           r.engagedSeconds += e.s;
           r.engagementSamples++;
           if (e.u && e.s < 10) r.bounces++;
@@ -82,8 +92,10 @@ export function rollupDay(day: string, events: Iterable<AnalyticsEvent>): DailyR
         inc(r.custom, e.n);
         break;
       case 'vital':
-        if (e.n && typeof e.v === 'number') {
-          const v = (r.vitals[e.n] ??= { sum: 0, count: 0 });
+        if (e.n && typeof e.v === 'number' && Number.isFinite(e.v)) {
+          const n = safeKey(e.n);
+          if (!own(r.vitals, n)) r.vitals[n] = { sum: 0, count: 0 };
+          const v = r.vitals[n]!;
           v.sum += e.v;
           v.count++;
         }
@@ -94,7 +106,7 @@ export function rollupDay(day: string, events: Iterable<AnalyticsEvent>): DailyR
 }
 
 function mergeCounter(a: Counter, b: Counter) {
-  for (const [k, v] of Object.entries(b)) a[k] = (a[k] ?? 0) + v;
+  for (const [k, v] of Object.entries(b)) a[k] = (own(a, k) ? a[k]! : 0) + v;
 }
 
 /** Sums several daily rollups into one total (for 7/30-day views). */
@@ -111,7 +123,8 @@ export function mergeRollups(rollups: DailyRollup[], label = 'total'): DailyRoll
     }
     r.hours.forEach((v, i) => (t.hours[i] = (t.hours[i] ?? 0) + v));
     for (const [k, v] of Object.entries(r.vitals)) {
-      const x = (t.vitals[k] ??= { sum: 0, count: 0 });
+      if (!own(t.vitals, k)) t.vitals[k] = { sum: 0, count: 0 };
+      const x = t.vitals[k]!;
       x.sum += v.sum;
       x.count += v.count;
     }

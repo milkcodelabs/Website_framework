@@ -14,7 +14,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test:rules": "firebase emulators:exec --only firestore --project demo-wf \"vitest run --config test/rules/vitest.config.ts\""
+    "test:rules": "firebase emulators:exec --only firestore,auth --project demo-wf \"vitest run --config test/rules/vitest.config.ts\""
   },
   "dependencies": {
     "@wf/core": "workspace:*"

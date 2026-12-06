@@ -4,7 +4,9 @@ import { assertFails, assertSucceeds, initializeTestEnvironment, type RulesTestE
 import { addDoc, collection, doc, getDoc, getDocs, serverTimestamp, setDoc, deleteDoc, query, where } from 'firebase/firestore';
 
 let env: RulesTestEnvironment;
-const event = { t: 'pageview', p: '/', l: 'el', d: '2026-12-04', h: 9, u: true, r: 'google.com', c: 'GR', dv: 'mobile' };
+const dayOffset = (n: number) => new Date(Date.now() + n * 86_400_000).toISOString().slice(0, 10);
+const TODAY = dayOffset(0);
+const event = { t: 'pageview', p: '/', l: 'el', d: TODAY, h: 9, u: true, r: 'google.com', c: 'GR', dv: 'mobile' };
 
 beforeAll(async () => {
   env = await initializeTestEnvironment({
@@ -26,8 +28,8 @@ beforeEach(async () => {
 const anon = () => env.unauthenticatedContext().firestore();
 const client = () => env.authenticatedContext('client1', { email: 'client@site.gr' }).firestore();
 const stranger = () => env.authenticatedContext('random', { email: 'r@evil.com' }).firestore();
-const pageUpdate = (version: number, email = 'client@site.gr') => ({
-  locale: 'el', pageId: 'home', version, texts: { 'hero.title': 'Καλώς ήρθατε' }, updatedAt: serverTimestamp(), updatedBy: email,
+const pageUpdate = (version: number, by = 'client1') => ({
+  locale: 'el', pageId: 'home', version, texts: { 'hero.title': 'Καλώς ήρθατε' }, updatedAt: serverTimestamp(), updatedBy: by,
 });
 
 describe('pages', () => {
@@ -40,9 +42,17 @@ describe('pages', () => {
   });
   it('rejects wrong version, spoofed author, or anonymous/stranger edits', async () => {
     await assertFails(setDoc(doc(client(), 'pages/el__home'), pageUpdate(5)));
-    await assertFails(setDoc(doc(client(), 'pages/el__home'), pageUpdate(2, 'someone@else.gr')));
+    await assertFails(setDoc(doc(client(), 'pages/el__home'), pageUpdate(2, 'michael')));
     await assertFails(setDoc(doc(anon(), 'pages/el__home'), pageUpdate(2)));
-    await assertFails(setDoc(doc(stranger(), 'pages/el__home'), pageUpdate(2, 'r@evil.com')));
+    await assertFails(setDoc(doc(stranger(), 'pages/el__home'), pageUpdate(2, 'random')));
+  });
+  it('public page docs record the uid, not the email (D-023)', async () => {
+    await assertFails(setDoc(doc(client(), 'pages/el__home'), pageUpdate(2, 'client@site.gr')));
+  });
+  it('an editor whose account email changed loses access (D-021)', async () => {
+    const moved = env.authenticatedContext('client1', { email: 'attacker@evil.com' }).firestore();
+    await assertFails(setDoc(doc(moved, 'pages/el__home'), pageUpdate(2)));
+    await assertFails(getDocs(collection(moved, 'analytics_daily')));
   });
   it('doc id must match locale and page', async () => {
     await assertFails(setDoc(doc(client(), 'pages/en__home'), { ...pageUpdate(1) }));
@@ -70,11 +80,37 @@ describe('analytics', () => {
     await assertFails(addDoc(collection(anon(), 'analytics_events'), { ...event, p: 'x'.repeat(301) }));
     await assertFails(addDoc(collection(anon(), 'analytics_events'), { ...event, t: 'hack' }));
     await assertFails(addDoc(collection(anon(), 'analytics_events'), { t: 'pageview', p: '/' }));
+    await assertFails(addDoc(collection(anon(), 'analytics_events'), { ...event, p: '/a\nb' }));
+  });
+  it('accepts dates from two days ago to tomorrow only (D-022)', async () => {
+    for (const n of [-2, -1, 0, 1]) await assertSucceeds(addDoc(collection(anon(), 'analytics_events'), { ...event, d: dayOffset(n) }));
+    for (const d of [dayOffset(-4), dayOffset(2), '9999-12-31', '2026-99-99', '2026-00-10']) {
+      await assertFails(addDoc(collection(anon(), 'analytics_events'), { ...event, d }));
+    }
+  });
+  it('restricts free-text and structured fields (D-022)', async () => {
+    const add = (x: object) => addDoc(collection(anon(), 'analytics_events'), { ...event, ...x });
+    await assertSucceeds(add({ us: 'newsletter', um: 'email', uc: 'Χριστούγεννα 2026', b: 'Chrome', o: 'Windows', vl: 'el' }));
+    await assertSucceeds(add({ r: 'xn--hxajbheg2az3al.gr' }));
+    await assertFails(add({ r: 'Evil.com' }));
+    await assertFails(add({ r: "a'b" }));
+    await assertFails(add({ us: "a'b" }));
+    await assertFails(add({ us: 'a\u2019b' }));
+    await assertFails(add({ um: 'a"b' }));
+    await assertFails(add({ uc: '<script>' }));
+    await assertFails(add({ uc: 'a\\b' }));
+    await assertFails(add({ uc: 'a\tb' }));
+    await assertFails(add({ b: 'Chr ome' }));
+    await assertFails(add({ c: 'gr' }));
+    await assertSucceeds(add({ t: 'vital', n: 'LCP', v: 1200 }));
+    await assertFails(add({ t: 'vital', n: '__proto__', v: 1 }));
+    await assertSucceeds(add({ t: 'outbound', n: 'maps.google.com' }));
+    await assertFails(add({ t: 'outbound', n: "x'y" }));
   });
   it('only editors can read events and rollups; nobody writes rollups', async () => {
-    await assertFails(getDocs(query(collection(anon(), 'analytics_events'), where('d', '==', '2026-12-04'))));
+    await assertFails(getDocs(query(collection(anon(), 'analytics_events'), where('d', '==', TODAY))));
     await assertFails(getDocs(collection(stranger(), 'analytics_events')));
-    await assertSucceeds(getDocs(query(collection(client(), 'analytics_events'), where('d', '==', '2026-12-04'))));
+    await assertSucceeds(getDocs(query(collection(client(), 'analytics_events'), where('d', '==', TODAY))));
     await assertSucceeds(getDocs(collection(client(), 'analytics_daily')));
     await assertFails(setDoc(doc(client(), 'analytics_daily/2026-12-03'), { pageviews: 1 }));
   });

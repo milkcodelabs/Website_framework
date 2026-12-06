@@ -31,7 +31,7 @@ export interface AdminClient {
   getEvents(day: string): Promise<AnalyticsEvent[]>;
   listPages(): Promise<PageEditInfo[]>;
   listEditors(): Promise<{ uid: string; email: string | null; role: Role }[]>;
-  /** Creates (or reuses) the user, grants the role, returns a password-setup link to send them. */
+  /** Creates the user (replacing a self-registered account with that email), grants the role, returns a password-setup link. */
   inviteEditor(email: string, role?: Role): Promise<{ uid: string; link: string }>;
   removeEditor(email: string): Promise<void>;
   close(): Promise<void>;
@@ -71,11 +71,19 @@ export function createAdminClient(opts: AdminSiteOptions): AdminClient {
         return snap.empty ? '' : (snap.docs[0]!.get('d') as string);
       };
       const done: string[] = [];
+      const failed: string[] = [];
       for (let day = await nextDay(''); day; day = await nextDay(day)) {
         const ref = db.collection('analytics_daily').doc(day);
         if (!(await ref.get()).exists) {
-          await ref.set(rollupDay(day, await getEvents(day)));
-          done.push(day);
+          try {
+            await ref.set(rollupDay(day, await getEvents(day)));
+            done.push(day);
+          } catch {
+            // One bad day must not block every later day (D-022). Keep its raw events for a retry, and keep the
+            // message generic: error text can contain visitor-supplied values.
+            failed.push(day);
+            continue;
+          }
         }
         // Raw events past the retention window are deleted once rolled up (keeps storage and reads small).
         if (day < cutoff) {
@@ -87,6 +95,7 @@ export function createAdminClient(opts: AdminSiteOptions): AdminClient {
           }
         }
       }
+      if (failed.length) throw new Error(`Rollup failed for ${failed.length} day(s): ${failed.join(', ')}`);
       return done;
     },
     async getRollups(fromDay, toDay) {
@@ -115,21 +124,25 @@ export function createAdminClient(opts: AdminSiteOptions): AdminClient {
       const snap = await db.collection('editors').get();
       return snap.docs.map((d) => ({ uid: d.id, email: (d.get('email') as string) ?? null, role: d.get('role') as Role }));
     },
-    async inviteEditor(email, role = 'editor') {
-      let uid: string;
-      try {
-        uid = (await auth.getUserByEmail(email)).uid;
-      } catch {
-        uid = (await auth.createUser({ email, emailVerified: false })).uid;
+    async inviteEditor(rawEmail, role = 'editor') {
+      const email = rawEmail.trim().toLowerCase();
+      let user = await auth.getUserByEmail(email).catch(() => null);
+      // Anyone can sign up with any email using the public API key. An account that is not already an editor
+      // may have been registered by someone else who knows its password, so it is replaced, never reused (D-021).
+      if (user && !(await db.collection('editors').doc(user.uid).get()).exists) {
+        await auth.deleteUser(user.uid);
+        user = null;
       }
+      const uid = user?.uid ?? (await auth.createUser({ email, emailVerified: false })).uid;
       await db.collection('editors').doc(uid).set({ email, role, invitedAt: Timestamp.now() });
       const link = await auth.generatePasswordResetLink(email);
       return { uid, link };
     },
     async removeEditor(email) {
-      const user = await auth.getUserByEmail(email);
+      const user = await auth.getUserByEmail(email.trim().toLowerCase());
       await db.collection('editors').doc(user.uid).delete();
       await auth.updateUser(user.uid, { disabled: true });
+      await auth.revokeRefreshTokens(user.uid);
     },
     close: () => deleteApp(app),
   };

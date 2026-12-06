@@ -45,23 +45,45 @@ export const EVENT_TYPES: readonly EventType[] = ['pageview', 'engagement', 'out
 
 const short = (s: unknown, n: number) => typeof s === 'string' && s.length <= n;
 
-/** Same checks the Firestore security rules enforce; keep them in sync with firestore.rules. */
-export function validateEvent(e: unknown): e is AnalyticsEvent {
+/** Characters free-text fields may not contain: control chars, quotes (incl. typographic), backtick, <>, backslash. */
+export const UNSAFE_TEXT = /[\x00-\x1f'"`<>\\\u2018-\u201f]/g;
+const safeText = (s: unknown, n: number) => short(s, n) && !new RegExp(UNSAFE_TEXT.source).test(s as string);
+const matches = (s: unknown, n: number, re: RegExp) => short(s, n) && re.test(s as string);
+export const VITALS = ['LCP', 'CLS', 'INP'] as const;
+/** Events may only be dated from two days ago up to tomorrow (UTC), relative to the server clock. */
+const DAY_MS = 86_400_000;
+function plausibleDay(d: string, now: Date): boolean {
+  const [y, m, day] = d.split('-').map(Number) as [number, number, number];
+  const t = Date.UTC(y, m - 1, day);
+  const back = new Date(t);
+  if (back.getUTCFullYear() !== y || back.getUTCMonth() !== m - 1 || back.getUTCDate() !== day) return false;
+  return t > now.getTime() - 3 * DAY_MS && t < now.getTime() + DAY_MS;
+}
+
+/**
+ * Same checks the Firestore security rules enforce (validEvent in firestore.rules); keep the two in sync.
+ * `now` stands in for the rules' request.time.
+ */
+export function validateEvent(e: unknown, now: Date = new Date()): e is AnalyticsEvent {
   if (!e || typeof e !== 'object') return false;
   const ev = e as Record<string, unknown>;
   const allowed = new Set(['t', 'p', 'l', 'd', 'h', 'u', 'r', 'us', 'um', 'uc', 'b', 'o', 'dv', 'vl', 'c', 's', 'n', 'v']);
   if (Object.keys(ev).some((k) => !allowed.has(k))) return false;
   if (!EVENT_TYPES.includes(ev.t as EventType)) return false;
-  if (!short(ev.p, 300) || !(ev.p as string).startsWith('/')) return false;
+  if (!short(ev.p, 300) || !/^\/[^\n\r]*$/.test(ev.p as string)) return false;
   if (!short(ev.l, 12)) return false;
-  if (typeof ev.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ev.d)) return false;
+  if (typeof ev.d !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(ev.d) || !plausibleDay(ev.d, now)) return false;
   if (typeof ev.h !== 'number' || !Number.isInteger(ev.h) || ev.h < 0 || ev.h > 23) return false;
   if (ev.u !== undefined && typeof ev.u !== 'boolean') return false;
-  for (const k of ['r', 'us', 'um', 'uc', 'n']) if (ev[k] !== undefined && !short(ev[k], 100)) return false;
-  for (const k of ['b', 'o', 'vl', 'c']) if (ev[k] !== undefined && !short(ev[k], 20)) return false;
+  if (ev.r !== undefined && !matches(ev.r, 100, /^[a-z0-9._:[\]-]*$/)) return false;
+  for (const k of ['us', 'um', 'uc']) if (ev[k] !== undefined && !safeText(ev[k], 100)) return false;
+  if (ev.n !== undefined && !(ev.t === 'vital' ? VITALS.includes(ev.n as never) : safeText(ev.n, 100))) return false;
+  for (const k of ['b', 'o']) if (ev[k] !== undefined && !matches(ev[k], 20, /^[A-Za-z]*$/)) return false;
+  if (ev.vl !== undefined && !matches(ev.vl, 20, /^[a-z]*$/)) return false;
+  if (ev.c !== undefined && !matches(ev.c, 20, /^[A-Z]*$/)) return false;
   if (ev.dv !== undefined && !['mobile', 'tablet', 'desktop'].includes(ev.dv as string)) return false;
-  if (ev.s !== undefined && (typeof ev.s !== 'number' || ev.s < 0 || ev.s > 86_400)) return false;
-  if (ev.v !== undefined && (typeof ev.v !== 'number' || ev.v < 0 || ev.v > 1e7)) return false;
+  if (ev.s !== undefined && (typeof ev.s !== 'number' || !Number.isFinite(ev.s) || ev.s < 0 || ev.s > 86_400)) return false;
+  if (ev.v !== undefined && (typeof ev.v !== 'number' || !Number.isFinite(ev.v) || ev.v < 0 || ev.v > 1e7)) return false;
   return true;
 }
 
@@ -159,7 +181,7 @@ export function countryFromTimeZone(tz: string | undefined): string {
 
 export function utmFromSearch(search: string): { us?: string; um?: string; uc?: string } {
   const q = new URLSearchParams(search);
-  const pick = (k: string) => q.get(k)?.slice(0, 100) || undefined;
+  const pick = (k: string) => q.get(k)?.replace(UNSAFE_TEXT, '').slice(0, 100) || undefined;
   const out: { us?: string; um?: string; uc?: string } = {};
   const us = pick('utm_source') ?? pick('ref');
   const um = pick('utm_medium');

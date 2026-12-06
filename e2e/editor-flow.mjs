@@ -91,7 +91,7 @@ try {
     const docs = await db.doc('pages/el__home').get();
     assert.equal(docs.get('texts').title, NEW_TITLE);
     assert.equal(docs.get('version'), 1);
-    assert.equal(docs.get('updatedBy'), EMAIL);
+    assert.equal(docs.get('updatedBy'), user.uid); // uid on the public doc, not the email (D-023)
     console.log('✓ editor: signed in, edited, saved, revision listed');
   }
 

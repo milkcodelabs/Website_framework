@@ -94,7 +94,12 @@ export async function collectSite(site: SiteEntry, cfg: PanelConfig, now = new D
       emulator: site.emulator,
     });
     const today = utcDay(now);
-    snap.rolledUpDays = await admin.rollupPendingDays({ today });
+    try {
+      snap.rolledUpDays = await admin.rollupPendingDays({ today });
+    } catch (e) {
+      // Keep collecting the rest; the message names only days, never visitor data (D-022).
+      warn('warning', String((e as Error).message ?? e).slice(0, 200));
+    }
 
     const from = new Date(now);
     from.setUTCDate(from.getUTCDate() - 29);
@@ -117,6 +122,10 @@ export async function collectSite(site: SiteEntry, cfg: PanelConfig, now = new D
     if (snap.stats.notFound.length) warn('warning', `${snap.stats.notFound.reduce((a, [, n]) => a + n, 0)} visits to missing pages (404) in 30 days`);
 
     const pages = await admin.listPages();
+    const editorList = await admin.listEditors();
+    // Page docs store the editor's uid since D-023 (older docs still hold an email).
+    const editorEmail = new Map(editorList.map((e) => [e.uid, e.email]));
+    const who = (by: string | null | undefined) => (by ? (editorEmail.get(by) ?? by) : null);
     const byPage = new Map<string, Map<string, (typeof pages)[number]>>();
     for (const p of pages) {
       if (!byPage.has(p.pageId)) byPage.set(p.pageId, new Map());
@@ -126,7 +135,7 @@ export async function collectSite(site: SiteEntry, cfg: PanelConfig, now = new D
       const ref = byPage.get(p.pageId)?.get(site.defaultLocale);
       const missing = p.locale !== site.defaultLocale && ref ? missingTranslations(ref.texts, p.texts) : [];
       snap.pages.push({
-        pageId: p.pageId, locale: p.locale, lastEditAt: p.updatedAt, lastEditBy: p.updatedBy, version: p.version,
+        pageId: p.pageId, locale: p.locale, lastEditAt: p.updatedAt, lastEditBy: who(p.updatedBy), version: p.version,
         revisions: p.revisionCount ?? 0, keys: Object.keys(p.texts).length, missingTranslations: missing,
       });
     }
@@ -149,7 +158,7 @@ export async function collectSite(site: SiteEntry, cfg: PanelConfig, now = new D
     const missingCount = snap.pages.reduce((a, p) => a + p.missingTranslations.length, 0);
     if (missingCount) warn('warning', `${missingCount} edited text(s) not translated yet`);
 
-    snap.editors = (await admin.listEditors()).map((e) => ({ email: e.email, role: e.role }));
+    snap.editors = editorList.map((e) => ({ email: e.email, role: e.role }));
 
     const recent = days.slice(-7);
     snap.quota = estimateQuota({

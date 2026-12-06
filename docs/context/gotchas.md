@@ -8,7 +8,10 @@ Each entry: what, when verified, source.
 - **Reading localStorage counts as accessing the visitor's device** under ePrivacy Art. 5(3); the runtime never does it (D-013).
 - **Headless browsers are filtered** by the runtime (`isBot` + `navigator.webdriver`). The e2e test launches Chromium with automation flags disabled and a normal UA to be counted.
 - **Firestore REST returns 404 for page docs that were never edited.** This shows as a console 404 for visitors on such pages; harmless.
-- **Firebase Auth email/password allows anyone to create an account** from the client SDK; that is harmless here because every permission requires an `editors/{uid}` doc that only the Admin SDK can write.
+- **Firebase Auth email/password allows anyone to create an account** with any email, using the public API key (corrected 2026-12-06, security audit). It is *not* harmless: an attacker who registers a client's email before the invite used to inherit the editor role. `inviteEditor` now replaces any account that is not already an editor, and the rules require the token email to match `editors/{uid}.email` (D-021).
+- **Firestore rejects field names matching `__.*__`** ("field name '__x__' is reserved", emulator 1.22, 2026-12-06). Never use visitor-supplied values as raw map keys; `safeKey()` in `rollup.ts` prefixes them with `~` (D-022).
+- **PowerShell treats typographic quotes (U+2018-U+201B) as string delimiters**, so escaping only `'` is not enough. Pass untrusted text to PowerShell through environment variables (D-022, 2026-12-06).
+- **Analytics writes cannot be rate-limited on Spark** (2026-12-06). ~20k anonymous requests use the day's 20k free writes, and editors cannot save until the reset. Rules limit what is written, not how often (D-022).
 - **Astro 7** (2026-12-04): Vite 8 / Rolldown, Rust compiler is strict about invalid HTML. The integration does not set `i18n`; sites use `i18nFor(site)` from `@wf/astro`.
 - **`node:sqlite`** needs Node ≥ 22.13 and prints an ExperimentalWarning on Node 22 (D-015).
 - **TypeScript is pinned to 6.0.x**; 7.x (native compiler) was available but not adopted yet.

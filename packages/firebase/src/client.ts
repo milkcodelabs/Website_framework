@@ -17,6 +17,9 @@ import type {
 } from '@wf/core';
 import { pageDocId, parsePageDocId } from '@wf/core';
 
+/** Raw events the browser dashboard reads per day not yet rolled up by the panel (D-022). */
+export const MAX_RAW_EVENTS_PER_DAY = 3000;
+
 const iso = (v: unknown): string | null => (v instanceof Timestamp ? v.toDate().toISOString() : typeof v === 'string' ? v : null);
 
 function toPageTexts(id: string, d: DocumentData | undefined): PageTexts | null {
@@ -99,6 +102,7 @@ export function createFirebaseBackend(cfg: FirebaseBackendConfig): EditorBackend
     async saveTexts(locale: Locale, pageId: PageId, changes: Record<TextKey, string>, user: EditorUser) {
       const id = pageDocId(locale, pageId);
       const ref = doc(db, 'pages', id);
+      // Revisions (editors only) record the email; the public page doc records only the uid (D-023).
       const by = user.email ?? user.uid;
       return runTransaction(db, async (tx) => {
         const snap = await tx.get(ref);
@@ -112,11 +116,11 @@ export function createFirebaseBackend(cfg: FirebaseBackendConfig): EditorBackend
         }
         const version = (prev?.version ?? 0) + (Object.keys(diff).length ? 1 : 0);
         if (Object.keys(diff).length) {
-          tx.set(ref, { locale, pageId, version, texts, updatedAt: serverTimestamp(), updatedBy: by });
+          tx.set(ref, { locale, pageId, version, texts, updatedAt: serverTimestamp(), updatedBy: user.uid });
           const revRef = doc(collection(db, 'pages', id, 'revisions'));
           tx.set(revRef, { locale, pageId, version, changes: diff, at: serverTimestamp(), by });
         }
-        return { locale, pageId, version, texts, updatedAt: new Date().toISOString(), updatedBy: by };
+        return { locale, pageId, version, texts, updatedAt: new Date().toISOString(), updatedBy: user.uid };
       });
     },
     async listRevisions(locale, pageId, limit = 50) {
@@ -146,7 +150,9 @@ export function createFirebaseBackend(cfg: FirebaseBackendConfig): EditorBackend
       return snaps.docs.map((s) => s.data() as DailyRollup);
     },
     async getEvents(day) {
-      const snaps = await getDocs(query(collection(db, 'analytics_events'), where('d', '==', day)));
+      // Capped: events can be written anonymously, so a flood must not turn each dashboard load into
+      // tens of thousands of reads (D-022). Real sites stay far below this per day.
+      const snaps = await getDocs(query(collection(db, 'analytics_events'), where('d', '==', day), qLimit(MAX_RAW_EVENTS_PER_DAY)));
       return snaps.docs.map((s) => s.data() as AnalyticsEvent);
     },
   };

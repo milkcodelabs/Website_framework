@@ -22,12 +22,14 @@ Last updated: 2026-12-06. Requirements: [requirements.md](../context/requirement
 ## Data model (Firestore, one project per site)
 
 ```
-pages/{locale}__{pageId}            public read; editors write (version must be +1, author = signed-in email)
+pages/{locale}__{pageId}            public read; editors write (version must be +1, updatedBy = signed-in uid, D-023)
   { locale, pageId, version, texts: { key: html }, updatedAt, updatedBy }
   revisions/{auto}                  editors read/create; immutable
     { locale, pageId, version, changes: { key: { from, to } }, at, by }
-editors/{uid}                       { email, role: 'owner' | 'editor' }   written only by Admin SDK (wf-panel invite)
-analytics_events/{auto}             public create (whitelisted fields), editors read; deleted after 7 days once rolled up
+editors/{uid}                       { email, role: 'owner' | 'editor' }   written only by Admin SDK (wf-panel invite);
+                                    the token email must equal `email` (D-021)
+analytics_events/{auto}             public create (whitelisted fields, character limits, date within -2..+1 days, D-022),
+                                    editors read; deleted after 7 days once rolled up
 analytics_daily/{YYYY-MM-DD}        DailyRollup; written by the panel; editors read
 ```
 `pageId` comes from the URL without the locale prefix (`/en/about/` → `about`, `/` → `home`).
@@ -52,7 +54,7 @@ anything needs attention. `wf-panel serve` shows it on http://localhost:4800.
 
 ## Measured (2026-12-04, starter site)
 - Visitor JS: 0.35 KB entry + 5.4 KB shared chunk (gzip). Editor/dashboard chunks and Firebase SDK load only for editors.
-- Tests: 32 unit, 12 emulator (rules + adapters), 6-step browser e2e. All passing.
+- Tests (2026-12-06): 35 unit, 18 emulator (rules + adapters + invite), 6-step browser e2e. All passing.
 
 ## Not built yet / next steps
 - Triggering the rebuild from the panel (postponed by Michael, D-011). Rebuild is manual: `pnpm deploy` in the site.

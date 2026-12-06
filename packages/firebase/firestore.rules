@@ -14,32 +14,48 @@ service cloud.firestore {
     function editorDoc() {
       return get(/databases/$(database)/documents/editors/$(request.auth.uid));
     }
+    // The token's email must still match the invited email: an account cannot keep its role after
+    // switching to another address (D-021).
     function isEditor() {
       return signedIn()
         && exists(/databases/$(database)/documents/editors/$(request.auth.uid))
-        && editorDoc().data.role in ['owner', 'editor'];
+        && editorDoc().data.role in ['owner', 'editor']
+        && request.auth.token.email == editorDoc().data.email;
     }
     function isOwner() {
       return isEditor() && editorDoc().data.role == 'owner';
     }
-    function optStr(e, k, max) {
-      return !(k in e) || (e[k] is string && e[k].size() <= max);
+    function optMatch(e, k, max, re) {
+      return !(k in e) || (e[k] is string && e[k].size() <= max && e[k].matches(re));
+    }
+    // Free text: no control chars, quotes (incl. typographic), backtick, angle brackets or backslash (D-022).
+    function optText(e, k, max) {
+      return !(k in e) || (e[k] is string && e[k].size() <= max
+        && !e[k].matches('.*[\\x00-\\x1f\'"`<>\\\\\\x{2018}-\\x{201F}].*'));
     }
     function optNum(e, k, max) {
       return !(k in e) || (e[k] is number && e[k] >= 0 && e[k] <= max);
+    }
+    // Events may only be dated from two days ago up to tomorrow (UTC). Invalid dates fail to parse.
+    function plausibleDay(d) {
+      let t = timestamp.date(int(d[0:4]), int(d[5:7]), int(d[8:10]));
+      return t > request.time - duration.value(3, 'd') && t < request.time + duration.value(1, 'd');
     }
 
     function validEvent(e) {
       return e.keys().hasOnly(['t', 'p', 'l', 'd', 'h', 'u', 'r', 'us', 'um', 'uc', 'b', 'o', 'dv', 'vl', 'c', 's', 'n', 'v'])
         && e.keys().hasAll(['t', 'p', 'l', 'd', 'h'])
         && e.t in ['pageview', 'engagement', 'outbound', 'notfound', 'custom', 'vital']
-        && e.p is string && e.p.size() <= 300 && e.p.matches('/.*')
+        && e.p is string && e.p.size() <= 300 && e.p.matches('/[^\\n\\r]*')
         && e.l is string && e.l.size() <= 12
-        && e.d is string && e.d.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && e.d is string && e.d.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}') && plausibleDay(e.d)
         && e.h is int && e.h >= 0 && e.h <= 23
         && (!('u' in e) || e.u is bool)
-        && optStr(e, 'r', 100) && optStr(e, 'us', 100) && optStr(e, 'um', 100) && optStr(e, 'uc', 100) && optStr(e, 'n', 100)
-        && optStr(e, 'b', 20) && optStr(e, 'o', 20) && optStr(e, 'vl', 20) && optStr(e, 'c', 20)
+        && optMatch(e, 'r', 100, '[a-z0-9._:\\[\\]-]*')
+        && optText(e, 'us', 100) && optText(e, 'um', 100) && optText(e, 'uc', 100)
+        && (e.t == 'vital' ? (!('n' in e) || e.n in ['LCP', 'CLS', 'INP']) : optText(e, 'n', 100))
+        && optMatch(e, 'b', 20, '[A-Za-z]*') && optMatch(e, 'o', 20, '[A-Za-z]*')
+        && optMatch(e, 'vl', 20, '[a-z]*') && optMatch(e, 'c', 20, '[A-Z]*')
         && (!('dv' in e) || e.dv in ['mobile', 'tablet', 'desktop'])
         && optNum(e, 's', 86400) && optNum(e, 'v', 10000000);
     }
@@ -52,7 +68,7 @@ service cloud.firestore {
         && d.version == prevVersion + 1
         && d.texts is map && d.texts.size() <= 1000
         && d.updatedAt == request.time
-        && d.updatedBy == request.auth.token.email;
+        && d.updatedBy == request.auth.uid; // uid, not email: page docs are public (D-023)
     }
 
     match /pages/{docId} {

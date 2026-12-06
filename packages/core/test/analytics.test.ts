@@ -37,12 +37,31 @@ describe('analytics helpers', () => {
     expect(utmFromSearch('?utm_source=fb&utm_medium=social&x=1')).toEqual({ us: 'fb', um: 'social' });
   });
   it('event validation mirrors the rules', () => {
-    expect(validateEvent(pv({ u: true, r: 'google.com', b: 'Chrome', o: 'Windows', dv: 'desktop', c: 'GR', vl: 'el' }))).toBe(true);
-    expect(validateEvent({ ...pv(), ip: '1.2.3.4' })).toBe(false);
-    expect(validateEvent(pv({ p: 'no-slash' }))).toBe(false);
-    expect(validateEvent(pv({ h: 24 }))).toBe(false);
-    expect(validateEvent(pv({ t: 'evil' as never }))).toBe(false);
-    expect(validateEvent(pv({ r: 'x'.repeat(101) }))).toBe(false);
+    const NOW = new Date('2026-12-01T12:00:00Z');
+    const ok = (e: unknown) => validateEvent(e, NOW);
+    expect(ok(pv({ u: true, r: 'google.com', b: 'Chrome', o: 'Windows', dv: 'desktop', c: 'GR', vl: 'el' }))).toBe(true);
+    expect(ok({ ...pv(), ip: '1.2.3.4' })).toBe(false);
+    expect(ok(pv({ p: 'no-slash' }))).toBe(false);
+    expect(ok(pv({ p: '/a\nb' }))).toBe(false);
+    expect(ok(pv({ h: 24 }))).toBe(false);
+    expect(ok(pv({ t: 'evil' as never }))).toBe(false);
+    expect(ok(pv({ r: 'x'.repeat(101) }))).toBe(false);
+    expect(ok(pv({ r: "evil.com'" }))).toBe(false);
+    expect(ok(pv({ us: "a'b" }))).toBe(false);
+    expect(ok(pv({ um: 'a\u2019b' }))).toBe(false);
+    expect(ok(pv({ uc: 'Χριστούγεννα 2026' }))).toBe(true);
+    expect(ok(pv({ b: 'Chrome<' }))).toBe(false);
+    expect(ok({ ...pv(), t: 'vital', n: '__proto__', v: 1 })).toBe(false);
+    expect(ok({ ...pv(), t: 'vital', n: 'LCP', v: 1 })).toBe(true);
+    expect(ok({ ...pv(), t: 'engagement', s: NaN })).toBe(false);
+  });
+  it('event dates must be from two days ago to tomorrow', () => {
+    const NOW = new Date('2026-12-06T18:00:00Z');
+    for (const d of ['2026-12-04', '2026-12-05', '2026-12-06', '2026-12-07']) expect(validateEvent(pv({ d }), NOW)).toBe(true);
+    for (const d of ['2026-12-03', '2026-12-08', '9999-12-31', '2026-99-99', '2026-02-30']) expect(validateEvent(pv({ d }), NOW)).toBe(false);
+  });
+  it('utm values are stripped of unsafe characters', () => {
+    expect(utmFromSearch("?utm_source=a'b%E2%80%99c<d>")).toEqual({ us: 'abcd' });
   });
 });
 
@@ -57,6 +76,21 @@ describe('rollups', () => {
     { t: 'vital', p: '/', l: 'el', d: '2026-12-01', h: 10, n: 'LCP', v: 1200 },
     pv({ d: '2026-12-02' }),
   ];
+  it('visitor values cannot pollute prototypes or produce reserved Firestore names', () => {
+    const bad: AnalyticsEvent[] = [
+      pv({ u: true, r: '__proto__' }),
+      pv({ u: true, r: '__x__' }),
+      pv({ u: true, r: 'constructor' }),
+      pv({ u: true, r: 'constructor' }),
+      { t: 'vital', p: '/', l: 'el', d: '2026-12-01', h: 10, n: '__proto__', v: 5 },
+    ];
+    const r = rollupDay('2026-12-01', bad);
+    expect(({} as Record<string, unknown>).sum).toBeUndefined();
+    expect(r.referrers).toEqual({ '~__proto__': 1, '~__x__': 1, constructor: 2 });
+    expect(Object.keys(r.vitals)).toEqual(['~__proto__']);
+    const all = JSON.stringify(r);
+    expect(/"__[^"]*__"/.test(all)).toBe(false);
+  });
   it('rolls up one day', () => {
     const r = rollupDay('2026-12-01', events);
     expect(r.pageviews).toBe(3);

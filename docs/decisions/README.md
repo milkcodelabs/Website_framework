@@ -28,6 +28,9 @@ Never rewrite an accepted record; supersede it with a new one.
 | [D-018](D-018-no-third-party-requests-before-consent.md) | No third-party requests on load (self-hosted fonts, click-to-load maps) | Proposed | 2026-12-04 |
 | [D-019](D-019-site-migration-rules.md) | How existing sites are migrated (read-only source, editable scope, redirects) | Proposed | 2026-12-04 |
 | [D-020](D-020-standalone-site-folders.md) | A site can live in its own folder with the framework cloned into `framework/` | Accepted | 2026-12-06 |
+| [D-021](D-021-invite-only-fresh-accounts.md) | Invites never reuse a self-registered account; token email must match | Accepted | 2026-12-06 |
+| [D-022](D-022-analytics-abuse-limits.md) | Analytics events are hostile input (safe keys, field limits, date window, read cap) | Accepted | 2026-12-06 |
+| [D-023](D-023-page-docs-store-uid.md) | Public page docs record the editor's uid, not their email | Accepted | 2026-12-06 |
 
 Options considered are in
 [architecture/proposal.md](../architecture/proposal.md#decisions-to-make).
