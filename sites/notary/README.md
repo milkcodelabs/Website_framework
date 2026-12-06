@@ -15,10 +15,11 @@ Paraskevi Apostolou, notary in Thessaloniki. Migrated on 2026-12-04 from the sta
 - **Framework**: `/admin` statistics, `#edit` editing, cookieless analytics, hreflang/canonical with trailing slashes, a 404 page.
 - Filenames fixed for case-sensitive builds (`Button.astro`, `officeN.jpg`).
 
-## Before the first build: photos
-The photos are not in git yet. Copy from the original `src/assets/pictures/` into `src/assets/pictures/` with lowercase names:
-`office1.JPG → office1.jpg`, and the same for office6, 7, 8, 9, 10, 11. (The `.png` files and office1-5 are unused.)
-Also copy `public/favicon.ico`.
+## Photos
+Copied on 2026-12-06 from the original `src/assets/pictures/` (office1, 6, 7, 8, 9, 10, 11), renamed to lowercase `.jpg`
+and scaled down from 6000 px to 2560 px on the long side (the site never shows them wider than 1920 px), so the repo stays small.
+The unused `.png` files and office2-5 were not copied. The gallery shows office7 to office15 when present; add a photo by
+dropping `office12.jpg` etc. into `src/assets/pictures/`.
 
 ## Before deploying (ask Michael first)
 1. Firebase project `notary-deb74` (from the original `.firebaserc`): check that Firestore is in an EU location (D-010) and Spark plan; enable Email/Password auth.
@@ -27,4 +28,7 @@ Also copy `public/favicon.ico`.
 4. Privacy policy: mention cookieless statistics in the EU, the click-to-load map, and that the contact form is sent via Google Apps Script.
 
 ## Commands
+Try it locally with the emulators, editor logins and the overview panel: `pnpm demo notary` from the repo root
+(see `docs/guides/local-testing.md`).
+
 `pnpm dev`, `pnpm build`, `pnpm test:e2e` (emulators; editor, live overlay, no cookies/storage).

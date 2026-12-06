@@ -39,6 +39,16 @@ Stop with **Ctrl+C** and wait a few seconds: the emulators save edits and statis
 Running `pnpm demo` again rebuilds the site and keeps your data. Delete the `.demo` folder to start fresh.
 If Windows Firewall asks about Java or Node, "Private networks" is enough (everything stays on your PC).
 
+### Demo a real site instead of the starter
+
+```powershell
+pnpm demo notary     # sites/notary (7 languages, real photos)
+pnpm demo sef        # sites/sef
+```
+
+Same addresses and logins as above. Each site keeps its own data in `.demo/<site>/` (delete that folder to start fresh).
+Only one demo can run at a time (they share the ports). Checked end to end for `notary` on 2026-12-06.
+
 ## 3. What to try, mapped to your requirements
 
 Tick each box as you go.

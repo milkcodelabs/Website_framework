@@ -1,5 +1,6 @@
 // Local demo: everything on your own machine, no Firebase project or account needed.
-//   pnpm demo            (from the repo root, after `pnpm install` and `pnpm build`)
+//   pnpm demo            (from the repo root, after `pnpm install` and `pnpm build`): the starter site
+//   pnpm demo notary     a real site from sites/ instead (notary, sef)
 // Starts the Firebase emulators, creates a demo editor, builds and serves the starter site against
 // the emulators, and starts the overview panel on the same data. Works on Windows, macOS and Linux.
 // Edits and statistics are kept in .demo/ between runs. Delete that folder to start fresh.
@@ -15,11 +16,24 @@ import { readFile, stat } from 'node:fs/promises';
 import { extname, normalize } from 'node:path';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const site = join(root, 'templates', 'starter-site');
-const demoDir = join(root, '.demo');
+// Sites the demo can run. `project` must match the site's site.config.ts emulator projectId.
+const SITES = {
+  starter: { dir: 'templates/starter-site', project: 'demo-starter', name: 'Starter site (demo)', locales: ['el', 'en'] },
+  notary: { dir: 'sites/notary', project: 'demo-notary', name: 'Notary (demo)', locales: ['el', 'en', 'bg', 'sq', 'fr', 'de', 'he'] },
+  sef: { dir: 'sites/sef', project: 'demo-sef', name: 'Shaping Education Forum (demo)', locales: ['el'] },
+};
+const SITE_ID = process.argv[2] ?? 'starter';
+const chosen = SITES[SITE_ID];
+if (!chosen) {
+  console.error(`Unknown site "${SITE_ID}". Use one of: ${Object.keys(SITES).join(', ')}  (e.g. pnpm demo notary)`);
+  process.exit(1);
+}
+const site = join(root, ...chosen.dir.split('/'));
+// Each site keeps its own demo data; the starter keeps the original .demo/ layout.
+const demoDir = SITE_ID === 'starter' ? join(root, '.demo') : join(root, '.demo', SITE_ID);
 const emuData = join(demoDir, 'emulators');
 const panelDir = join(demoDir, 'panel');
-const PROJECT = 'demo-starter';
+const PROJECT = chosen.project;
 const SITE_PORT = 4321;
 const PANEL_PORT = 4800;
 const EDITOR = { email: 'editor@demo.gr', password: 'demo-password' };
@@ -115,7 +129,7 @@ console.log('✓ Demo editors ready');
 
 // 3. Build the starter site against the emulators and serve the built files (what Hosting would serve).
 const siteEnv = { ...process.env, WF_EMULATOR: '1' };
-console.log('▶ Building the starter site…');
+console.log(`▶ Building ${chosen.dir}…`);
 execFileSync(process.execPath, [astroBin, 'build'], { cwd: site, env: siteEnv, stdio: ['ignore', 'inherit', 'inherit'] });
 preview = serveStatic(join(site, 'dist'), SITE_PORT);
 await waitFor(SITE_PORT, 'site');
@@ -125,8 +139,8 @@ console.log('✓ Site built and served');
 const panelConfig = join(panelDir, 'sites.json');
 writeFileSync(panelConfig, JSON.stringify({
   port: PANEL_PORT, notify: false, dataDir: 'data',
-  sites: [{ id: 'starter', name: 'Starter site (demo)', url: `http://localhost:${SITE_PORT}/`, emulator: true,
-    projectId: PROJECT, locales: ['el', 'en'], defaultLocale: 'el' }],
+  sites: [{ id: SITE_ID, name: chosen.name, url: `http://localhost:${SITE_PORT}/`, emulator: true,
+    projectId: PROJECT, locales: chosen.locales, defaultLocale: 'el' }],
 }, null, 2));
 process.env.WF_PANEL_CONFIG = panelConfig;
 const { loadConfig } = await import('@wf/overview-panel/dist/config.js');
@@ -141,7 +155,7 @@ await collectAll(cfg, store, { quiet: true });
 const S = `http://localhost:${SITE_PORT}`;
 console.log(`
 ┌──────────────────────────────────────────────────────────────────────┐
-  Demo is running. Open these in your normal browser:
+  Demo of ${chosen.dir} is running. Open these in your normal browser:
 
   Site (visitor)        ${S}/
   Edit text (client)    ${S}/#edit
@@ -154,7 +168,7 @@ console.log(`
 
   Panel: press "Collect now" on the panel page after you browse or edit.
   Rebuild (bakes edited text into the HTML): stop with Ctrl+C, run again.
-  Start fresh: stop, delete the .demo folder, run again.
+  Start fresh: stop, delete ${SITE_ID === 'starter' ? 'the .demo folder' : '.demo/' + SITE_ID}, run again.
   Stop: Ctrl+C (wait a few seconds while the emulators save).
 └──────────────────────────────────────────────────────────────────────┘`);
 
