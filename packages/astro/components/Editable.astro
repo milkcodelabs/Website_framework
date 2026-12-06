@@ -1,0 +1,32 @@
+---
+/**
+ * Editable text (R2). Usage:
+ *   <Editable k="hero.title" as="h1">Default title</Editable>
+ *   <Editable k="footer.note" global plain>© Company</Editable>
+ *   <Editable k="intro" as="p" html={'Text with <b>bold</b>'} />
+ * The slot is the default text (default locale, or per-locale via a ternary in the page).
+ */
+import { bakedText, currentLocale, currentPageId } from './content';
+import { GLOBAL_PAGE } from '@wf/core';
+
+interface Props {
+  k: string;
+  as?: string;
+  /** Shared across all pages (nav, footer). */
+  global?: boolean;
+  /** Plain text only (no bold/italic/links). */
+  plain?: boolean;
+  /** Override the page id derived from the URL. */
+  page?: string;
+  /** Default text as HTML (alternative to the slot, for defaults that contain <b>, <a> …). */
+  html?: string;
+  [attr: string]: unknown;
+}
+
+const { k, as: Tag = 'span', global = false, plain = false, page, html: defaultHtml, ...attrs } = Astro.props;
+const locale = currentLocale(Astro.currentLocale);
+const pageId = global ? GLOBAL_PAGE : (page ?? currentPageId(Astro.url.pathname));
+const fallback = defaultHtml ?? (Astro.slots.has('default') ? await Astro.slots.render('default') : '');
+const html = await bakedText(locale, pageId, k, fallback.trim(), plain);
+---
+<Tag {...attrs} data-edit={k} data-edit-page={global ? GLOBAL_PAGE : page} data-plain={plain ? '' : undefined} set:html={html} />

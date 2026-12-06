@@ -1,0 +1,12 @@
+packages:
+  - packages/*
+  - apps/*
+  - templates/*
+  - e2e
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+ignoredBuiltDependencies:
+  - "@firebase/util"
+  - protobufjs
+  - re2

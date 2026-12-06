@@ -1,7 +1,6 @@
 # Architecture proposal (v1, 2026-12-04)
 
-Status: **Proposed, waiting for Michael's choices.** Each open choice is listed in
-[Decisions to make](#decisions-to-make) and mirrored as `Proposed` in the [decision log](../decisions/README.md).
+Status: **Accepted 2026-12-04.** Kept as the record of the original proposal. The living design is [overview.md](overview.md); later refinements are D-013 to D-016 in the decision log.
 
 ## TL;DR
 
@@ -154,13 +153,13 @@ end-to-end tests against the **Firebase Emulator Suite** (no real project needed
 
 Recommendations in bold. These are mirrored in the decision log as `Proposed`.
 
-1. **D-002 Firebase plan**: **Spark only, design Blaze features as optional add-ons** vs Blaze from day one.
+1. ~~D-002 Firebase plan~~: **Accepted 2026-12-04: Spark only, Blaze features optional.**
 2. **D-003 Site framework**: **Astro + TypeScript** vs SvelteKit vs Next.js.
 3. **D-004 Publish model for edits**: **live overlay + scheduled/on-demand rebuild that bakes text in** vs overlay only vs rebuild only.
 4. **D-005 Where sites live**: **framework monorepo publishes packages; each site is its own repo created from the starter template** vs all sites inside this monorepo under `sites/`.
 5. **D-006 Firebase projects**: **one Firebase project per site** vs one project hosting several sites (shared quota).
-6. **D-007 Who edits and how they sign in**: **email + password or Google sign-in, editors allow-listed per site by Michael**; does a site ever have several editors with different rights?
+6. ~~D-007~~: **Accepted: clients edit their own site, invite-only accounts.** Sign-in method (email + password recommended) still to confirm.
 7. **D-008 Text format**: **plain text + bold/italic/link** vs plain text only vs full rich text (lists, headings).
-8. **D-009 Multiple languages per site**: needed now, later, or never? (Affects the text-key model; cheap to plan for now.)
-9. **D-010 Data region**: where are most visitors? (EU visitors suggest an EU Firestore location such as `eur3`.)
+8. ~~D-009~~: **Accepted: built into the framework, enabled per site.**
+9. ~~D-010~~: **Accepted: EU, mostly Greece. Firestore eur3 by default.**
 10. **D-011 Overview panel scope**: anything beyond last edit, views, uptime and quota headroom? (e.g. SSL expiry alerts, broken links, email/desktop notification when something is wrong.)

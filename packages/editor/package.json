@@ -1,0 +1,16 @@
+{
+  "name": "@wf/editor",
+  "version": "0.1.0",
+  "description": "Lazy-loaded in-place text editor for signed-in editors (R2). Backend-neutral.",
+  "type": "module",
+  "exports": {
+    ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" },
+    "./ui": { "types": "./dist/ui.d.ts", "default": "./dist/ui.js" }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": { "@wf/core": "workspace:*" }
+}
