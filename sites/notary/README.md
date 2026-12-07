@@ -21,7 +21,11 @@ and scaled down from 6000 px to 2560 px on the long side (the site never shows t
 The unused `.png` files and office2-5 were not copied. The gallery shows office7 to office15 when present; add a photo by
 dropping `office12.jpg` etc. into `src/assets/pictures/`.
 
-## Before deploying (ask Michael first)
+## Deployed
+Live since 2026-12-07 at https://notary-deb74.web.app, deployed from `Projects\notary2` (standalone copy, D-020).
+Firestore `(default)` in eur3; web app `1:408113148228:web:64511f20962426dcd2a711`. Custom domain paraskeviapostolou.gr not connected yet.
+
+## Deploying (ask Michael first)
 1. Firebase project `notary-deb74` (from the original `.firebaserc`): check that Firestore is in an EU location (D-010) and Spark plan; enable Email/Password auth.
 2. Put the web `apiKey` in `site.config.ts`.
 3. `pnpm deploy` deploys Hosting and the framework's Firestore rules. Invite the client with `wf-panel invite notary <email>`.

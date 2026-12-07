@@ -13,8 +13,9 @@ export default defineSite({
   adminLocale: 'el',
   backend: {
     kind: 'firebase',
-    apiKey: useEmulator ? 'demo-key' : 'REPLACE_WITH_FIREBASE_WEB_API_KEY',
+    apiKey: useEmulator ? 'demo-key' : 'AIzaSyCYmME6mKJx3ujTWQFe7PnvULNjNrEAyRQ',
     projectId: useEmulator ? 'demo-notary' : 'notary-deb74',
+    ...(useEmulator ? {} : { appId: '1:408113148228:web:64511f20962426dcd2a711', authDomain: 'notary-deb74.firebaseapp.com' }),
     ...(useEmulator ? { emulator: { host: '127.0.0.1', firestorePort: 8080, authPort: 9099 } } : {}),
   },
   analytics: { enabled: true, webVitals: false, outbound: true },
